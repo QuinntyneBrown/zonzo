@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zonzo · A Saturday in Toronto</title>
+<link rel="icon" type="image/png" sizes="16x16" href="demo/brand/icon16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="demo/brand/icon32.png">
+<link rel="stylesheet" href="demo/brand/fonts.css">
+<link rel="stylesheet" href="../assets/slides.css">
+</head>
+<body data-video-number="01" data-video-title="A Saturday in Toronto"
+ data-parts="The weekend|Local installation|Collect events|Plan with AI|Inside the extension|Test and release|Saturday">
+
+<section id="title" data-part="0">
+  <img class="edge" src="art/toronto.svg" alt="A Toronto streetcar and the CN Tower">
+  <div class="intro">
+    <div class="kicker">A Toronto weekend guide</div>
+    <h1><img src="demo/brand/logo.svg" alt="Zonzo"></h1>
+    <p class="lead" data-enter="1">Two friends. A rainy Saturday.<br>$20 each.</p>
+    <div class="stamp" data-enter="2">Build a Chrome extension</div>
+  </div>
+</section>
+
+<section id="intro" class="deep" data-part="0" data-cue="Meet Zonzo.">
+  <div class="split wide">
+    <div>
+      <div class="kicker">Chrome extension</div>
+      <h2>From event pages<br>to a <em>day out.</em></h2>
+      <div class="table">
+        <div class="row" data-enter="1"><span class="num">1</span><b>Load the demo in Chrome</b></div>
+        <div class="row" data-enter="2"><span class="num">2</span><b>Scan a page you choose</b></div>
+        <div class="row" data-enter="3"><span class="num">3</span><b>Plan on your device</b></div>
+      </div>
+    </div>
+    <img class="popup" src="art/empty.png" alt="Zonzo before scanning, AI unavailable">
+  </div>
+</section>
+
+<section id="sample" data-part="0" data-cue="Here’s our test weekend.">
+  <div class="split" style="grid-template-columns:560px 1fr">
+    <div><div class="kicker">Saturday, June 12</div>
+      <h2>Three<br>possibilities.</h2>
+      <p data-enter="1">Which two work<br>in the rain?</p>
+      <div class="stamp" data-enter="2">Fictional listings</div>
+    </div>
+    <figure class="lens"><img src="art/list.png" alt="Sample event page for Saturday in Toronto"></figure>
+  </div>
+</section>
+
+<section id="files" class="night" data-part="1" data-cue="Start in the video folder.">
+  <div class="kicker">Open the project</div>
+  <h2>Four files power the demo.</h2>
+  <div class="paths"><span>docs/videos/01-zonzo-weekend/</span> <span class="tag ember">demo/</span></div>
+  <div class="table">
+    <div class="row" data-enter="1"><code>manifest.json</code><span class="end">Chrome settings and permissions</span></div>
+    <div class="row" data-enter="2"><code>popup.html</code><span class="end">The controls and event cards</span></div>
+    <div class="row" data-enter="3"><code>popup.css</code><span class="end">Layout, colours and type</span></div>
+    <div class="row" data-enter="3"><code>popup.js</code><span class="end">Scan, save and plan</span></div>
+  </div>
+</section>
+
+<section id="install" data-part="1" data-cue="In desktop Chrome, open the Extensions menu">
+  <div class="kicker">Local installation</div>
+  <h2>Load Zonzo in Chrome.</h2>
+  <div class="split" style="grid-template-columns:550px 1fr">
+    <div>
+      <p><code>chrome://extensions</code></p>
+      <div class="table" style="margin-top:40px">
+        <div class="row" data-enter="1"><span class="num">1</span><b>Developer mode</b></div>
+        <div class="row" data-enter="2"><span class="num">2</span><b>Load unpacked</b></div>
+        <div class="row" data-enter="2"><span class="num">3</span><b>Choose <code>demo/</code></b></div>
+      </div>
+      <div class="note" data-enter="3">Look for <code>manifest.json</code> inside.</div>
+    </div>
+    <figure class="lens"><img src="art/extensions.png" alt="Chrome extension management page with Zonzo installed">
+      <div class="ring toggle" data-enter="1"></div><div class="ring load" data-enter="2"></div>
+    </figure>
+  </div>
+</section>
+
+<section id="sample-server" class="deep" data-part="1" data-cue="Pin Zonzo from the puzzle piece menu.">
+  <div class="kicker">Pin Zonzo in the Extensions menu</div>
+  <h2>Open the practice page.</h2>
+  <div class="panel night" data-enter="1">
+    <div class="label">From the project root &nbsp; / &nbsp; Python 3</div>
+    <pre style="font-size:30px;margin-top:24px">python -m http.server 8000 --bind 127.0.0.1 --directory docs/videos/01-zonzo-weekend/example</pre>
+  </div>
+  <div class="split" style="margin-top:70px">
+    <div data-enter="2"><h3>Only the sample is served.</h3>
+      <p class="note">Leave the command running while you test the page.</p></div>
+    <div data-enter="3"><div class="kicker">In Chrome</div>
+      <h3><code>http://127.0.0.1:8000/</code></h3>
+      <div class="note" data-enter="4">Look for “Saturday in Toronto”.</div>
+    </div>
+  </div>
+</section>
+
+<section id="scan" class="night" data-part="2" data-cue="Open Zonzo and click Scan this page.">
+  <div class="split wide">
+    <div>
+      <div class="kicker">From the sample tab</div>
+      <h2>Scan this page.</h2>
+      <p data-enter="1">The counter should read <b>3 saved.</b></p>
+      <figure class="crop first" style="margin-top:40px" data-enter="2"><img src="art/scan.png" alt="Print fair event card"></figure>
+      <p class="note" data-enter="4">Use <b>Source</b> to check the listing.</p>
+    </div>
+    <img class="popup" src="art/scan.png" alt="Three saved events and zero in plan">
+  </div>
+</section>
+
+<section id="duplicates" class="ember" data-part="2" data-cue="Try the same scan again.">
+  <div class="split">
+    <div><div class="kicker">Saved on this device</div>
+      <h2>Same event?</h2>
+      <div class="price">3 <span>saved after both scans</span></div>
+      <p data-enter="1">Same link, title and start time.<br>One card stays in the list.</p>
+    </div>
+    <div class="panel" data-enter="2">
+      <div class="label">Across supported pages</div>
+      <div class="table">
+        <div class="row"><b>Scan again</b><span class="end">Update matches</span></div>
+        <div class="row" data-enter="3"><b>20 cards</b><span class="end">Demo limit</span></div>
+        <div class="row" data-enter="4"><b>Delete</b><span class="end">Remove one</span></div>
+        <div class="row" data-enter="4"><b>Clear all</b><span class="end">Start fresh</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="blogto" data-part="2" data-cue="Now try a permitted public listing">
+  <div class="split">
+    <div>
+      <div class="kicker">A public event source</div>
+      <h2 class="hero">Try <em>blogTO.</em></h2>
+      <p><code>www.blogto.com/events/</code></p>
+      <div class="note" data-enter="1">Open a permitted event detail page.<br>Let it load, then scan it.</div>
+      <div class="stamp" data-enter="4">Site support can change</div>
+    </div>
+    <div class="panel night">
+      <div class="label">What the reader looks for</div>
+      <div class="table">
+        <div class="row" data-enter="2"><b>Event metadata<small>JSON-LD can include a date, venue, description, offer and link.</small></b></div>
+        <div class="row" data-enter="3"><b>Links on a blogTO index<small>When metadata is absent, matching links can provide just a title and source.</small></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gaps" class="deep" data-part="2" data-cue="If you see Check price">
+  <div class="split">
+    <div><div class="kicker">Missing information</div>
+      <h2>Does that mean<br>it’s free?</h2>
+      <div class="table">
+        <div class="row"><span class="tag inverse">Check price</span><b class="end">Unknown</b></div>
+        <div class="row" data-enter="1"><span class="tag ember">$0 CAD</span><b class="end">Listed as free</b></div>
+      </div>
+      <p class="note" data-enter="2">No matches? Try a public event page.<br>Follow the site’s terms and access limits.</p>
+    </div>
+    <img class="poster" src="art/market.svg" alt="Screen prints at an indoor market">
+  </div>
+</section>
+
+<section id="manual" data-part="3" data-cue="Back on the sample, try planning by hand">
+  <div class="split wide">
+    <div>
+      <div class="kicker">Manual planning</div>
+      <h2>Save two stops.</h2>
+      <p data-enter="1">Choose <b>Add to plan</b> on the print fair and soul matinee.</p>
+      <div class="table" style="margin-top:40px">
+        <div class="row" data-enter="2"><b>Reopen Zonzo</b><span class="end">2 in plan</span></div>
+        <div class="row" data-enter="4"><b>Remove from plan</b><span class="end">Keep the card</span></div>
+      </div>
+    </div>
+    <img class="popup" src="art/plan.png" alt="Real popup after manually selecting the indoor events">
+  </div>
+</section>
+
+<section id="model" class="night" data-part="3" data-cue="For help choosing, Zonzo checks">
+  <div class="kicker">December 2026 &nbsp; / &nbsp; Chrome Prompt API</div>
+  <h2>Can this device run Gemini Nano?</h2>
+  <div class="lanes">
+    <article><span class="tag">Available</span><h3>Plan with AI</h3><p>Scan events first, then use your saved cards.</p></article>
+    <article data-enter="1"><span class="tag inverse">Unavailable</span><h3>Pick manually</h3><p>Check device support and free disk space.</p></article>
+    <article data-enter="2"><span class="tag ember">Downloadable</span><h3>Download model</h3><p>Use an unmetered connection for setup.</p></article>
+  </div>
+  <p class="note" data-enter="3">Downloading? Keep the popup open and watch the progress.</p>
+</section>
+
+<section id="ask" class="deep" data-part="3" data-cue="With the model ready, ask">
+  <div class="split wide">
+    <div>
+      <div class="kicker">Your weekend</div>
+      <blockquote>“Two indoor stops on Saturday, under $20 per person in total.”</blockquote>
+      <div class="stamp" data-enter="1">Plan with AI</div>
+      <div class="note" data-enter="2">These example picks use a simulated response.</div>
+    </div>
+    <div style="display:grid;justify-items:center;gap:16px">
+      <span class="label">Simulated AI response</span>
+      <img class="popup" style="max-height:700px" src="art/ai.png" alt="Simulated model selects print fair and soul matinee">
+    </div>
+  </div>
+</section>
+
+<section id="total" class="night" data-part="3" data-cue="The print fair at Paper Hall is free.">
+  <div class="split">
+    <img class="poster" src="art/soul.svg" alt="A record player and headphones">
+    <div class="sheet">
+      <div class="label">Saturday &nbsp; / &nbsp; Indoor plan</div>
+      <div class="table">
+        <div class="row"><b>11 AM &nbsp; Print fair<small>Paper Hall</small></b><b class="end">$0</b></div>
+        <div class="row" data-enter="1"><b>3 PM &nbsp; Soul matinee<small>Lake Theatre</small></b><b class="end">$18</b></div>
+      </div>
+      <div class="price" data-enter="2">$18 <span>per person</span></div>
+      <div class="small" data-enter="2">$2 left before transit or fees.</div>
+      <div class="note" data-enter="3"><b>Patio set</b> &nbsp; $15 &nbsp; / &nbsp; Outdoors</div>
+    </div>
+  </div>
+</section>
+
+<section id="prompts" data-part="3" data-cue="What if the sun comes out?">
+  <div class="kicker">Two more ways to use the same list</div>
+  <h2>Change one detail.</h2>
+  <div class="split" style="margin:22px 0 38px">
+    <div class="panel deep" data-enter="1"><div class="label">The rain clears</div>
+      <h3 style="margin:35px 0">“An outdoor set<br>before three.”</h3>
+      <span class="tag ember">Patio set &nbsp; / &nbsp; 2 PM</span></div>
+    <div class="panel" data-enter="2"><div class="label">An art lover visits</div>
+      <h3 style="margin:35px 0">“A free morning<br>activity.”</h3>
+      <span class="tag">Print fair &nbsp; / &nbsp; 11 AM</span></div>
+  </div>
+  <p class="note" style="max-width:none" data-enter="4">New picks replace the old ones. Verify times, travel and accessibility before leaving.</p>
+</section>
+
+<section id="filters" class="night" data-part="3" data-cue="Beyond this demo, the Zonzo roadmap">
+  <div class="split">
+    <div>
+      <div class="kicker">Roadmap &nbsp; / &nbsp; Planned features</div>
+      <h2>Find a show<br>near friends.</h2>
+      <p>On-device summaries, categories and tags would make events easier to search.</p>
+    </div>
+    <div class="panel deep" data-enter="1">
+      <div class="label">Example search</div>
+      <div class="table">
+        <div class="row"><b>Neighbourhood</b><span class="end">Kensington</span></div>
+        <div class="row"><b>When</b><span class="end">This weekend</span></div>
+        <div class="row"><b>Category</b><span class="end">Music</span></div>
+        <div class="row"><b>Admission</b><span class="end">Free</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bookmarks" data-part="3" data-cue="Another planned feature is exporting">
+  <div class="kicker">Roadmap &nbsp; / &nbsp; Planned features</div>
+  <h2>Take the shortlist with you.</h2>
+  <div class="lanes">
+    <article><span class="tag">Save</span><h3>Bookmarks</h3><p>Keep the events you want to revisit.</p></article>
+    <article data-enter="1"><span class="tag ember">Export</span><h3>CSV or JSON</h3><p>Open a local copy in a spreadsheet or share it yourself.</p></article>
+    <article data-enter="2"><span class="tag inverse">Control</span><h3>Cancel a task</h3><p>Stop a long run and keep the events already processed.</p></article>
+  </div>
+  <div class="note" data-enter="2">The design also includes keyboard navigation.</div>
+</section>
+
+<section id="manifest" class="deep" data-part="4" data-cue="Here’s how to build that flow.">
+  <div class="kicker">demo/manifest.json</div>
+  <h2>Three permissions.</h2>
+  <div class="split reverse">
+    <div class="panel night" data-enter="1"><div class="label">Selected manifest fields</div>
+      <pre style="margin-top:32px">"manifest_version": 3,
+
+"permissions": [
+  <b>"activeTab"</b>,
+  <b>"scripting"</b>,
+  <b>"storage"</b>
+]</pre>
+    </div>
+    <div class="table">
+      <div class="row" data-enter="3"><span class="num">1</span><b>activeTab<small>Temporary access after you invoke Zonzo</small></b></div>
+      <div class="row" data-enter="4"><span class="num">2</span><b>scripting<small>Run the reader on the selected page</small></b></div>
+      <div class="row" data-enter="5"><span class="num">3</span><b>storage<small>Save cards and picks in this profile</small></b></div>
+    </div>
+  </div>
+</section>
+
+<section id="extract" data-part="4" data-cue="In the popup script, follow">
+  <div class="kicker">demo/popup.js &nbsp; / &nbsp; Extraction</div>
+  <h2>Read the event, then check it.</h2>
+  <div class="panel night">
+    <pre>const [{ result }] = await chrome.scripting.executeScript({
+  target: { tabId: tab.id }, func: <b>readEvents</b>, args: [limit]
+});</pre>
+  </div>
+  <div class="split" style="margin-top:76px">
+    <div data-enter="1"><h3>Keep a few fields.</h3><p class="note">Limit text length. Check source links against the current origin.</p></div>
+    <div data-enter="2"><h3>Display plain text.</h3><p class="note">Use <code>textContent</code>. Treat any instructions inside listings as untrusted data.</p></div>
+  </div>
+</section>
+
+<section id="session" class="night" data-part="4" data-cue="Next, create a session with Chrome’s Prompt API.">
+  <div class="kicker">demo/popup.js &nbsp; / &nbsp; LanguageModel.create()</div>
+  <h2>Ask the model for event IDs.</h2>
+  <div class="split">
+    <div>
+      <div class="table" data-enter="1">
+        <div class="row"><span class="num">1</span><b>Print fair</b><span class="end">$0</span></div>
+        <div class="row"><span class="num">2</span><b>Patio set</b><span class="end">$15</span></div>
+        <div class="row"><span class="num">3</span><b>Soul matinee</b><span class="end">$18</span></div>
+      </div>
+      <div class="note" data-enter="2">Include the request and event details.<br>Leave source links out of the prompt.</div>
+    </div>
+    <div class="panel deep" data-enter="3"><div class="label">session.prompt() &nbsp; / &nbsp; Output shape</div>
+      <pre style="margin-top:38px">responseConstraint: {
+  type: "array",
+  items: { type: "integer" }
+}</pre>
+      <div class="note" data-enter="4">Look up the original card for each ID.</div>
+    </div>
+  </div>
+</section>
+
+<section id="check" data-part="4" data-cue="Suppose the model returns one and three.">
+  <div class="kicker">Three saved events &nbsp; / &nbsp; Example replies</div>
+  <h2>Would you accept these picks?</h2>
+  <div class="table">
+    <div class="row"><code>[1, 3]</code><span class="end tag" data-enter="1">Accept</span><b data-enter="1">Print fair and soul matinee</b></div>
+    <div class="row" data-enter="2"><code>[9]</code><span class="end tag inverse">Reject</span><b>No ninth card</b></div>
+    <div class="row" data-enter="3"><code>[1, 1]</code><span class="end tag inverse">Reject</span><b>Duplicate ID</b></div>
+    <div class="row" data-enter="4"><code>[]</code><span class="end tag ember">No match</span><b>Keep the current plan</b></div>
+  </div>
+  <p class="note" data-enter="5">Valid IDs can still miss your budget or preferences.</p>
+</section>
+
+<section id="offline" class="deep" data-part="4" data-cue="There’s no Zonzo backend.">
+  <div class="kicker">Where the data goes</div>
+  <h2>No Zonzo backend.</h2>
+  <div class="split">
+    <div class="panel">
+      <div class="label">Internet connection</div>
+      <div class="table" data-enter="1">
+        <div class="row"><b>Visit an event site</b></div>
+        <div class="row"><b>Get Chrome’s model</b></div>
+        <div class="row"><b>Check a live source</b></div>
+      </div>
+    </div>
+    <div class="panel night"><div class="label">On this device</div>
+      <div class="table" data-enter="2">
+        <div class="row"><b>Read saved cards</b></div>
+        <div class="row"><b>Plan with a ready model</b></div>
+        <div class="row"><b>Change or delete picks</b></div>
+      </div>
+    </div>
+  </div>
+  <p class="note" data-enter="3">No cloud key. Press Ctrl+C to stop the sample server.</p>
+</section>
+
+<section id="local" data-part="5" data-cue="What can you skip for personal testing?">
+  <div class="split">
+    <div><div class="kicker">Personal use &nbsp; / &nbsp; Unpacked</div>
+      <h2>Which steps<br>can you skip?</h2>
+      <div class="table" data-enter="1">
+        <div class="row"><b>Store registration and fee</b></div>
+        <div class="row"><b>Public listing and ZIP upload</b></div>
+        <div class="row"><b>Store review and rollout</b></div>
+      </div>
+    </div>
+    <div class="panel night" data-enter="2">
+      <div class="label">Your local test cycle</div>
+      <div class="table">
+        <div class="row"><span class="num">1</span><b>Edit and save a file</b></div>
+        <div class="row"><span class="num">2</span><b>Reload Zonzo<small>On chrome://extensions</small></b></div>
+        <div class="row"><span class="num">3</span><b>Reopen the popup</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guardrails" class="night" data-part="5" data-cue="Developer mode still enforces">
+  <div class="kicker">Unpacked extensions</div>
+  <h2>Keep Chrome’s protections on.</h2>
+  <div class="table">
+    <div class="row"><b>Permissions</b><span class="end">Temporary tab access after your action</span></div>
+    <div class="row"><b>Content Security Policy</b><span class="end">Zonzo runs its own packaged scripts</span></div>
+    <div class="row" data-enter="1"><b>Protected pages</b><span class="end">No scanning Chrome settings</span></div>
+    <div class="row" data-enter="2"><b>Site access rules</b><span class="end">Use public sources that permit your use</span></div>
+  </div>
+  <div class="note" data-enter="3">Check the install warnings for the packaged release separately.</div>
+</section>
+
+<section id="qa" class="ember" data-part="5" data-cue="Try breaking your own example.">
+  <div class="kicker">Test the reader &nbsp; / &nbsp; example/index.html</div>
+  <h2>What happens without a price?</h2>
+  <div class="split">
+    <div class="panel night">
+      <div class="label">Original JSON-LD offer</div>
+      <pre style="margin-top:36px">"offers": {
+  "@type": "Offer",
+  <b>"price": 0,</b>
+  "priceCurrency": "CAD"
+}</pre>
+      <div class="note" data-enter="1">Remove the highlighted field and comma.</div>
+    </div>
+    <div>
+      <div class="table">
+        <div class="row" data-enter="1"><span class="num">1</span><b>Clear all, then refresh the page</b></div>
+        <div class="row" data-enter="2"><span class="num">2</span><b>Scan again</b></div>
+        <div class="row" data-enter="3"><span class="num">3</span><b>Look for “Check price”</b></div>
+      </div>
+      <div class="note" data-enter="4">Restore the field. Test an empty page and manual selection without AI.</div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy" data-part="5" data-cue="Going public is optional.">
+  <div class="kicker">Optional release &nbsp; / &nbsp; Preparation</div>
+  <h2>Before you share Zonzo.</h2>
+  <div class="split">
+    <div class="table" data-enter="1">
+      <div class="row"><span class="num">1</span><b>Test on supported devices</b></div>
+      <div class="row"><span class="num">2</span><b>Add extension icons</b></div>
+      <div class="row"><span class="num">3</span><b>Explain each permission</b></div>
+    </div>
+    <div class="panel deep" data-enter="2">
+      <div class="label">Privacy policy</div>
+      <div class="table compact">
+        <div class="row"><b>Which page fields do you read?</b></div>
+        <div class="row"><b>What stays on the device?</b></div>
+        <div class="row"><b>What, if anything, is shared?</b></div>
+        <div class="row"><b>How can someone delete it?</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="publish" class="deep" data-part="5" data-cue="Register as a Chrome Web Store developer.">
+  <div class="kicker">Optional release &nbsp; / &nbsp; Chrome Web Store</div>
+  <h2>From a folder to the store.</h2>
+  <div class="lanes">
+    <article><span class="label">01 &nbsp; Account</span><h3>Register</h3><p>Create a developer account and pay the one-time fee.</p></article>
+    <article data-enter="1"><span class="label">02 &nbsp; Package</span><h3>Make a ZIP</h3><p>Place <code>manifest.json</code> at the root. Include only the extension.</p></article>
+    <article data-enter="2"><span class="label">03 &nbsp; Dashboard</span><h3>Submit for review</h3><p>Upload the ZIP and finish the listing, privacy and distribution details.</p></article>
+  </div>
+  <div class="note" data-enter="3">For the next release, increase the version and repeat the tests.</div>
+</section>
+
+<section id="end" data-part="6" data-cue="And there’s your Saturday.">
+  <div class="intro">
+    <div class="kicker">Saturday in Toronto</div>
+    <h2 class="hero">Art at eleven.<br><em>Soul at three.</em></h2>
+    <p data-enter="1">Admission comes to $18 per person.</p>
+    <div class="stamp" data-enter="2">Plan yours with Zonzo</div>
+    <div class="note" data-enter="2">Kokoro Heart &nbsp; / &nbsp; Hugging Face<br>Music by RoyaltyFreeBeats &nbsp; / &nbsp; Pixabay</div>
+  </div>
+  <img class="edge" src="art/toronto.svg" alt="Toronto’s skyline and streetcar">
+</section>
+<script src="../assets/slides.js"></script>
+</body>
+</html>

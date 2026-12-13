@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "When AI is unavailable",
+    "Two independent jobs",
+    "Choose the description",
+    "The original stays useful",
+    "Find jazz by hand"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "Chrome can’t run the model today. Can you still find a show with Zonzo?",
+      "source": "local-35f5568957a1a2f8b9.wav",
+      "start": 1.6,
+      "end": 6.275
+    },
+    {
+      "part": 1,
+      "text": "Look at the AI message above the library. Even when it says unavailable, you can open a blogTO events page, choose Zonzo in the Chrome toolbar and scan the listings as usual.",
+      "source": "local-5c20a9d382660941f8.wav",
+      "start": 6.895,
+      "end": 19.32
+    },
+    {
+      "part": 2,
+      "text": "The availability check and the event feed have separate jobs. Chrome reports whether the Prompt API is usable. Meanwhile the feed reads stored records. It can display the originals before that check finishes.",
+      "source": "local-aa2c2b790548706969.wav",
+      "start": 19.94,
+      "end": 33.715
+    },
+    {
+      "part": 3,
+      "text": "The card code makes a choice for each event. A processed listing gets its saved summary. Otherwise you see the original description when one was captured. The badge distinguishes an unavailable summary from one that’s still pending.",
+      "source": "local-c26b74ca6aa8f0ab8e.wav",
+      "start": 34.335,
+      "end": 49.335
+    },
+    {
+      "part": 4,
+      "text": "A failed model reply also leaves the original intact. Try searching by title or venue. A clear price such as Free can still be recognized, though raw events start out in the Other category.",
+      "source": "local-f96be1d520e2d69a2c.wav",
+      "start": 49.955,
+      "end": 63.055
+    },
+    {
+      "part": 5,
+      "text": "Here, typing jazz brings back Jazz Night without generating a single sentence. You can save the event, check the original site or export your results. If the model becomes available later, you can summarize then.",
+      "source": "local-cb379a59588b46e661.wav",
+      "start": 63.675,
+      "end": 78.1
+    }
+  ],
+  "duration": 78.44,
+  "hash": "93e447769d9bad3e815d3969b3ceed81f4db9089f41e8b6706ff385c3af80566"
+}

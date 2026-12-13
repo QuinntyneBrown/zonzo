@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Structure and summarize events
+
+Person(user, "Chrome user", "Monitors batch progress or cancels inference")
+System_Boundary(zonzo, "zonzo Chrome Extension") {
+  Container(ui, "Extension UI", "HTML / TypeScript", "Displays batch progress and cancel button")
+  Container(aiModule, "In-Browser AI Module", "TypeScript", "Builds delimited prompts, invokes Prompt API, validates JSON output")
+  ContainerDb(storage, "Local Event Store", "chrome.storage.local", "Persists ProcessedEvent records incrementally")
+}
+System_Ext(chromeAi, "Chrome Built-in AI", "On-device LanguageModel session")
+
+Rel(user, ui, "Starts or cancels AI batch in")
+Rel(ui, aiModule, "Invokes batch processor with AbortSignal")
+Rel(aiModule, chromeAi, "Calls session.prompt() and session.destroy()", "Prompt API")
+Rel(aiModule, storage, "Upserts validated ProcessedEvent records in", "chrome.storage.local")
+@enduml

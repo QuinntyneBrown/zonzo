@@ -9,6 +9,8 @@ build/
 out/
 .angular/
 coverage/
+.cache/
+__pycache__/
 
 # Chrome extension packaging keys & artifacts
 *.pem

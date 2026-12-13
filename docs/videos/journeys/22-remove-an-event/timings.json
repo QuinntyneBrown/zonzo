@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "Read the event name",
+    "One card in storage",
+    "Wait for confirmation",
+    "What gets deleted",
+    "Two events remain"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "How do you remove just one event without losing the rest of your plans?",
+      "source": "local-1cf0ab32fe725e322f.wav",
+      "start": 1.6,
+      "end": 6.25
+    },
+    {
+      "part": 1,
+      "text": "Find Paint Night in the Zonzo library. Use the delete button on that card and read the title in the confirmation dialog. If you picked the wrong listing, choose Cancel. No change has been made yet.",
+      "source": "local-087d34bbbf160ad8bf.wav",
+      "start": 6.87,
+      "end": 20.295
+    },
+    {
+      "part": 2,
+      "text": "Each event has its own entry in Chrome’s local extension storage. Its source address identifies the record. That lets the interface remove one event even if two shows have similar titles.",
+      "source": "local-64b3124ada9109bc17.wav",
+      "start": 20.915,
+      "end": 33.79
+    },
+    {
+      "part": 3,
+      "text": "The handler looks up the title for the question you see. It passes a deletion action to the confirmation dialog. Only a positive answer runs that action against the selected source address.",
+      "source": "local-e2aa835cf8c03c64a1.wav",
+      "start": 34.41,
+      "end": 46.76
+    },
+    {
+      "part": 4,
+      "text": "Choose Delete and the record goes away, including any bookmark or saved AI summary attached to it. Chrome tells the other open Zonzo views which entry changed. The original listing on the web stays where it was.",
+      "source": "local-8202de4c0d28e16e6c.wav",
+      "start": 47.38,
+      "end": 61.855
+    },
+    {
+      "part": 5,
+      "text": "Two sample events remain. If all you want to do is take something off your shortlist, toggle its bookmark instead. Deleting a card has no undo, though you can scan an available listing again.",
+      "source": "local-12f3866ba54e070422.wav",
+      "start": 62.475,
+      "end": 74.75
+    }
+  ],
+  "duration": 75.09,
+  "hash": "82c0fd0e7597451d6bdac9bcfea7cfd122060d446f978c716770751300cb05a1"
+}

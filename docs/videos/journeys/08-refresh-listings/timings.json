@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "A change of showtime",
+    "Refreshing a stored event",
+    "Match by source address",
+    "What survives a refresh",
+    "A later start, still saved"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "Jazz Night just moved from six to eight. What happens to your bookmark?",
+      "source": "local-90d6cfef7b6f50e595.wav",
+      "start": 1.6,
+      "end": 6.2
+    },
+    {
+      "part": 1,
+      "text": "Here’s the original six o’clock show, already saved in Zonzo. Open the updated listing on blogTO in Chrome, click the extension in the toolbar and scan the page again.",
+      "source": "local-705bc6e04629881adc.wav",
+      "start": 6.82,
+      "end": 18.82
+    },
+    {
+      "part": 2,
+      "text": "A scan writes the latest event facts into local storage. The important detail in this design is how Zonzo identifies an event. It uses the cleaned source address, so a change in showtime can still point to the same record.",
+      "source": "local-3c594eb6f9e00643cb.wav",
+      "start": 19.44,
+      "end": 34.49
+    },
+    {
+      "part": 3,
+      "text": "The repository builds a lookup of existing events. For each incoming address it finds the previous record and merges the new fields with the saved flag and bookmark time. A genuinely different address can create a separate card.",
+      "source": "local-3a561f14c83ec6fe18.wav",
+      "start": 35.11,
+      "end": 50.035
+    },
+    {
+      "part": 4,
+      "text": "The fresh scan replaces the old summary fields too. That prevents an earlier AI description from promising a six o’clock start. A late model reply from the old scan also has to pass a timestamp check before it can be written.",
+      "source": "local-d5048157b90167aaca.wav",
+      "start": 50.655,
+      "end": 66.055
+    },
+    {
+      "part": 5,
+      "text": "Now Jazz Night shows eight, and the bookmark is still there. The same link gave us one updated card. Choose Summarize again if you want a new description based on the revised listing.",
+      "source": "local-fbc813be2bb5d865c5.wav",
+      "start": 66.675,
+      "end": 78.75
+    }
+  ],
+  "duration": 79.09,
+  "hash": "31e64e7d0c6644deb55fac3d3608931e0bd86d2d0ce9a41d2fe90a2eed6a62a2"
+}

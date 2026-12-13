@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Browse and filter events
+
+Person(user, "Chrome user", "Interacts via popup, side panel, or full tab")
+System_Boundary(zonzo, "zonzo Chrome Extension") {
+  Container(ui, "Extension UI", "HTML / TypeScript", "Responsive, WCAG 2.2 AA event feed and filter controls")
+  ContainerDb(storage, "Local Event Store", "chrome.storage.local", "Stores scraped and processed events locally")
+}
+
+Rel(user, ui, "Searches and filters events in")
+Rel(ui, storage, "Reads stored events on load from", "chrome.storage.local")
+@enduml

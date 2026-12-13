@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "Keep the bookmarks",
+    "A library-wide action",
+    "Select unsaved records",
+    "The scope of clearing",
+    "Only Jazz Night remains"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "Your weekend is sorted. How do you keep the favorite and clear the other options?",
+      "source": "local-5b517b5a066cd87ae1.wav",
+      "start": 1.6,
+      "end": 6.675
+    },
+    {
+      "part": 1,
+      "text": "Check your bookmarks in Zonzo before you start. In this example only Jazz Night is saved. Open Manage, choose Clear unsaved events and read the confirmation. You can still cancel at this point.",
+      "source": "local-da02982833195717ab.wav",
+      "start": 7.295,
+      "end": 20.645
+    },
+    {
+      "part": 2,
+      "text": "The management tools share a storage repository with the feed. Export can use the current results, but the clearing controls operate across the whole Chrome library. A filter won’t protect an unsaved card.",
+      "source": "local-d8cfba4efbf2765f9b.wav",
+      "start": 21.265,
+      "end": 35.115
+    },
+    {
+      "part": 3,
+      "text": "Look at the test passed to the removal function. It accepts each event whose saved flag is off. The repository gathers those source addresses from the full list and asks local storage to remove them together.",
+      "source": "local-db6ca35f2841c99ccc.wav",
+      "start": 35.735,
+      "end": 49.31
+    },
+    {
+      "part": 4,
+      "text": "When you confirm with Delete, both unsaved listings go, along with any AI summaries stored on them. Past and future dates are treated alike. A bookmark is what protects a record during this operation.",
+      "source": "local-a0e727c52b19c49aed.wav",
+      "start": 49.93,
+      "end": 63.305
+    },
+    {
+      "part": 5,
+      "text": "Jazz Night is the one card left. Check your Saved count against the library total with filters reset. For this example both counts are one, and the saved event still has its details.",
+      "source": "local-9ff8838652ed7fc760.wav",
+      "start": 63.925,
+      "end": 76.25
+    }
+  ],
+  "duration": 76.59,
+  "hash": "f241431989168c3d21a362b920b70088dc273a36bd8a3f35467671ab8902ebd6"
+}

@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "A combination with no match",
+    "Why cards disappear",
+    "Reset the whole form",
+    "Find the conflict",
+    "The full feed returns"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "An empty result can still mean you have a library full of events.",
+      "source": "local-56c6fa5825eac20c39.wav",
+      "start": 1.6,
+      "end": 6.025
+    },
+    {
+      "part": 1,
+      "text": "Look at the count in Zonzo. Zero of three means the events are still here. In this example the category is Music and the cost is Paid. The only concert in our sample happens to be free.",
+      "source": "local-ab5c6b1c1bc5b2683f.wav",
+      "start": 6.645,
+      "end": 19.17
+    },
+    {
+      "part": 2,
+      "text": "The browser already has the event records. Zonzo applies all active conditions together, then hides cards outside the result. Filtering doesn’t erase stored events, their bookmarks or any AI summaries.",
+      "source": "local-ee7b7f23753e8bfa10.wav",
+      "start": 19.79,
+      "end": 33.54
+    },
+    {
+      "part": 3,
+      "text": "Select Reset filters beside the count. That handler resets the form, restores the initial filter settings and draws the feed again. It also moves keyboard focus back to the search field.",
+      "source": "local-1bb3983670c59dcf31.wav",
+      "start": 34.16,
+      "end": 46.485
+    },
+    {
+      "part": 4,
+      "text": "The category may have come from Chrome’s on-device model. The price can come from that model or the listing itself. Changing just the cost to All costs would keep our music search and bring back Jazz Night.",
+      "source": "local-a57c3c7fe6ac1ca8f3.wav",
+      "start": 47.105,
+      "end": 60.055
+    },
+    {
+      "part": 5,
+      "text": "With a full reset, all three events are visible again. Your search text is gone, All dates includes past and undated events, and Saved is off. The actual bookmarks stay in place.",
+      "source": "local-c79c9e963a6fc5a40e.wav",
+      "start": 60.675,
+      "end": 72.8
+    }
+  ],
+  "duration": 73.14,
+  "hash": "b6ed7ff498c23200b48b6e35ae566b0e86a138641e456221407139109e409a5a"
+}

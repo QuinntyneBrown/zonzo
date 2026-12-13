@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zonzo · Journey films</title>
+  <link rel="icon" href="../../../extension/icon32.png">
+  <link rel="stylesheet" href="../../../extension/brand/fonts.css">
+  <link rel="stylesheet" href="player.css">
+  <script src="catalog.js" defer></script>
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+  </svg>
+  <header>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="../../../extension/brand/logo-night.svg">
+      <img src="../../../extension/brand/logo.svg" alt="Zonzo">
+    </picture>
+    <strong>Journey films</strong>
+    <button id="browse" aria-controls="search">Browse
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </header>
+  <noscript>Open a journey folder to play its MP4, or enable JavaScript to browse the collection.</noscript>
+  <main>
+    <article aria-labelledby="title">
+      <div id="screen">
+        <video id="movie" playsinline preload="metadata" aria-labelledby="title"></video>
+        <button id="play" aria-label="Play film">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 13 8-13 8Z"/></svg>
+        </button>
+      </div>
+      <p id="error" role="alert" hidden>Chrome couldn’t play this file. Download the MP4 to try another player.</p>
+      <div class="toolbar">
+        <span class="eyebrow"><span id="number"></span><span id="runtime"></span></span>
+        <nav aria-label="Film resources">
+          <a id="slides" target="_blank" rel="noopener">Slides <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a id="script" target="_blank" rel="noopener">Script <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a id="download" download aria-label="Download MP4">MP4
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M6 10l6 6 6-6M4 21h16"/></svg>
+          </a>
+        </nav>
+      </div>
+      <div class="heading">
+        <h1 id="title" aria-live="polite"></h1>
+        <button class="circle" id="previous" aria-label="Previous journey"><svg aria-hidden="true"><use href="#back"/></svg></button>
+        <button class="circle" id="next" aria-label="Next journey"><svg aria-hidden="true"><use href="#forward"/></svg></button>
+      </div>
+      <h2>Chapters</h2>
+      <ol id="chapters"></ol>
+      <h2>Screenshots</h2>
+      <div id="stills"></div>
+    </article>
+    <aside aria-labelledby="library">
+      <div class="heading">
+        <h2 id="library">All journeys</h2>
+        <span id="total" role="status"></span>
+      </div>
+      <label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="search" aria-label="Search journeys" placeholder="Search journeys" autocomplete="off">
+      </label>
+      <p id="empty" role="status" hidden>No matching journeys. <button id="reset">Clear search</button></p>
+      <ol id="list"></ol>
+    </aside>
+  </main>
+  <dialog aria-labelledby="shotTitle">
+    <div class="heading">
+      <h2 id="shotTitle"></h2>
+      <a id="original" target="_blank" rel="noopener">Full size <svg aria-hidden="true"><use href="#external"/></svg></a>
+      <button class="circle" id="close" aria-label="Close screenshots" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </div>
+    <img id="shot" alt="">
+    <div class="heading pager">
+      <button id="before" class="circle" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#back"/></svg></button>
+      <span id="position" aria-live="polite"></span>
+      <button id="after" class="circle" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#forward"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>

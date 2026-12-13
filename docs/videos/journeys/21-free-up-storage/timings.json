@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "The storage warning",
+    "A smaller library",
+    "The pruning rule",
+    "Events that stay",
+    "Room to try again"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "Chrome says your event storage is full. Which listings can Zonzo safely remove?",
+      "source": "local-101762f4ece13b409d.wav",
+      "start": 1.6,
+      "end": 7.25
+    },
+    {
+      "part": 1,
+      "text": "When a write hits Chrome’s storage limit, Zonzo displays a warning. Choose Prune past events, review the confirmation and select Delete if you’re ready. You can cancel without changing the library.",
+      "source": "local-1179298bcd7d1a79f8.wav",
+      "start": 7.87,
+      "end": 20.82
+    },
+    {
+      "part": 2,
+      "text": "The storage repository checks the entire local library. A bookmark protects an event here even if it’s hidden by your filters. This cleanup doesn’t ask an AI model to rank your picks.",
+      "source": "local-601d3fe0fcf3a2b38e.wav",
+      "start": 21.44,
+      "end": 34.115
+    },
+    {
+      "part": 3,
+      "text": "Look at the three conditions in the return statement. The event has to be unsaved, its end day has to be known, and that day must come before today in Toronto. An event ending today stays.",
+      "source": "local-b0ee3d34e5bf0956ca.wav",
+      "start": 34.735,
+      "end": 47.385
+    },
+    {
+      "part": 4,
+      "text": "In this example the past market is unsaved, so it goes. The older Jazz Night has a bookmark, so it stays. The upcoming Paint Night stays too. An undated card would also survive.",
+      "source": "local-0ff1bfba844e6dd39d.wav",
+      "start": 48.005,
+      "end": 60.33
+    },
+    {
+      "part": 5,
+      "text": "Check the number removed, then retry the action that failed. Pruning doesn’t repeat it for you. If there’s nothing eligible, review individual cards or use Manage to consider clearing unsaved events across all dates.",
+      "source": "local-936515f5359c9f2fc5.wav",
+      "start": 60.95,
+      "end": 74.975
+    }
+  ],
+  "duration": 75.315,
+  "hash": "152d35556de97f260da431647cf33134c003666b85106db4c2dcd53bb69322d0"
+}

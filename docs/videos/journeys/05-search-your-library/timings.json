@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "Search for jazz",
+    "An instant local search",
+    "Which text counts?",
+    "A match anywhere",
+    "One result as you type"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "You remember a jazz show, but the venue name escapes you. Where do you look?",
+      "source": "local-f1b067ac727de8838e.wav",
+      "start": 1.6,
+      "end": 6.375
+    },
+    {
+      "part": 1,
+      "text": "Open your Zonzo library in Chrome. Start in the search field above the cards. Type jazz, and leave the other filters open to all events. There’s no search button to press.",
+      "source": "local-cd3021300171f9e7e2.wav",
+      "start": 6.995,
+      "end": 18.62
+    },
+    {
+      "part": 2,
+      "text": "The feed passes each edit to a query engine running in the extension page. It compares the text with records already loaded from local storage. Typing here makes no request to the events site or to a language model.",
+      "source": "local-17375ce97c660627d6.wav",
+      "start": 19.24,
+      "end": 33.84
+    },
+    {
+      "part": 3,
+      "text": "Look closely at the second field in this list. When an AI summary exists, search uses it in place of the original description. The title, venue, neighborhood and tags are also searchable.",
+      "source": "local-24cbc5826539e9e5ae.wav",
+      "start": 34.46,
+      "end": 47.385
+    },
+    {
+      "part": 4,
+      "text": "Zonzo ignores capitalization and trims extra spaces at the ends. A few letters inside one field are enough for a match. If the description changed after summarizing, try a word from the title or a tag instead.",
+      "source": "local-fe408331f8bea8cef5.wav",
+      "start": 48.005,
+      "end": 62.88
+    },
+    {
+      "part": 5,
+      "text": "Jazz Night is the one result in this sample. If you still see too few events, check Saved and the date window. A text match has to pass those filters too. Clear the field to widen your search.",
+      "source": "local-cdb3c03a5bb510e355.wav",
+      "start": 63.5,
+      "end": 76.025
+    }
+  ],
+  "duration": 76.365,
+  "hash": "89f5c1d4e90fa91f9111b1a2bc5ed3a97e51953ee7b312177074919b353643f2"
+}

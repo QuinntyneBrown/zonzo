@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="800" height="840" viewBox="0 0 800 840" role="img" aria-labelledby="scene">
+  <title id="scene">A soul record spinning beside teal headphones and a pair of matinee tickets</title>
+  <defs>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.8" fill="#ff5a36"/>
+      <circle cx="6.5" cy="6.5" r="1.8" fill="#ff5a36"/>
+    </pattern>
+    <pattern id="grille" width="6" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 3h6" stroke="#16151d" stroke-width="4"/>
+    </pattern>
+    <path id="note" d="M3 47C-12 47 -18 34 -6 26Q2 21 11 23V-30H20C21 -18 45 -15 35 5Q33 -6 20 -9V32Q18 46 3 47Z"/>
+    <path id="spark" d="M0 -35Q4 -4 28 0Q4 3 0 35Q-4 4 -28 0Q-4 -5 0 -35"/>
+    <path id="star" d="M0 -36L8 -11L34 -11L13 5L21 29L0 14L-21 29L-13 5L-34 -11L-8 -11Z"/>
+    <path id="burst" d="M0 -65L12 -30L46 -46L30 -12L65 0L30 12L46 46L12 30L0 65L-12 30L-46 46L-30 12L-65 0L-30 -12L-46 -46L-12 -30Z"/>
+    <g id="headset">
+      <rect x="-18" y="-45" width="68" height="109" rx="29" fill="#16151d"/>
+      <rect x="-18" y="-54" width="62" height="109" rx="26" fill="#6b6873"/>
+      <rect x="-18" y="-54" width="48" height="109" rx="22" fill="#a59fa8"/>
+      <path d="M-3 -40Q8 -49 17 -38" fill="none" stroke="#ddd7cc" stroke-width="6" stroke-linecap="round"/>
+      <rect x="-32" y="-69" width="35" height="139" rx="17" fill="#16151d"/>
+      <rect x="-25" y="-59" width="5" height="88" rx="2.5" fill="#6b6873"/>
+      <path fill="#ff9c82" d="M30 -82H41L43 -12H28Z"/>
+      <circle cx="34" r="25" fill="#16151d"/>
+      <circle cx="35" cy="-4" r="18" fill="#ff5a36"/>
+      <circle cx="36" cy="-5" r="8" fill="#ff9c82"/>
+    </g>
+    <path id="paper" d="M-171 -69H171V-16A16 16 0 0 0 171 16V69H-171V16A16 16 0 0 0 -171 -16Z"/>
+    <g id="ticket">
+      <use xlink:href="#paper" fill="currentColor"/>
+      <path d="M-143 -55H75V55H-143Q-143 39 -158 35V-35Q-143 -38 -143 -55Z" stroke="#16151d" stroke-width="4" fill="none"/>
+      <path d="M93 -68V69" stroke="#16151d" stroke-width="4" stroke-dasharray="9 6"/>
+      <use xlink:href="#star" x="-35" fill="#ff5a36"/>
+      <path d="M-124 -14H-87M-138 0H-80M-124 14H-87M54 -14H17M68 0H10M54 14H17" stroke="#16151d" stroke-width="6"/>
+      <path d="M108 -54H154M108 -41H154M108 -30H154M108 -11H154M108 10H154M108 25H154M108 33H154M108 55H154" stroke="#16151d" stroke-width="5"/>
+      <path d="M108 -18H154M108 0H154M108 44H154" stroke="#16151d" stroke-width="9"/>
+    </g>
+  </defs>
+
+  <path fill="#ff9c82" d="M0 0H800V840H0Z"/>
+  <path fill="url(#dots)" d="M0 112Q326 121 573 0H800V840H0Z"/>
+  <g fill="none" stroke="#ff5a36" stroke-width="23">
+    <path d="M-70 173C143 173 237 71 368 -29M-70 214C176 209 312 65 440 -32M-70 255C212 252 328 105 512 -32"/>
+    <path d="M593 874Q621 747 828 671M522 875Q586 705 828 621M455 865Q563 636 831 575"/>
+  </g>
+
+  <!-- A portable record player in two-tone enamel. -->
+  <g transform="translate(396 343) rotate(-9)">
+    <rect x="-318" y="-215" width="670" height="514" rx="44" fill="#ff5a36"/>
+    <rect x="-335" y="-211" width="670" height="500" rx="41" fill="#16151d"/>
+    <rect x="-335" y="-231" width="670" height="500" rx="41" fill="#6b6873"/>
+    <path fill="#a59fa8" d="M-306 235H226V269H-300Z"/>
+    <rect x="-335" y="-251" width="670" height="501" rx="40" fill="#f5f2ec"/>
+    <rect x="-314" y="-229" width="467" height="458" rx="33" fill="#ddd7cc"/>
+    <rect x="172" y="-229" width="141" height="458" rx="30" fill="#ddd7cc"/>
+    <rect x="182" y="72" width="121" height="144" rx="22" fill="url(#grille)"/>
+    <path d="M-289 255H-64M272 255H291" stroke="#ddd7cc" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Strobe marks on the rim, fine grooves and a reflected window. -->
+    <g transform="translate(-79 0)">
+      <circle cy="6" r="224" fill="#6b6873"/>
+      <circle r="223" fill="#16151d"/>
+      <circle r="216" fill="none" stroke="#ddd7cc" stroke-width="7" stroke-dasharray="3 7"/>
+      <g fill="#6b6873">
+        <path d="M0 0L-189 -85A207 207 0 0 1 -106 -178ZM0 0L112 174A207 207 0 0 0 187 88Z"/>
+        <path d="M0 0L-78 -192A207 207 0 0 1 -64 -197ZM0 0L-195 69A207 207 0 0 1 -202 45Z"/>
+      </g>
+      <g stroke="#a59fa8" fill="none" stroke-width="2" opacity=".62">
+        <circle r="204"/><circle r="197"/><circle r="181"/><circle r="175"/>
+        <circle r="169"/><circle r="155"/><circle r="149"/><circle r="143"/>
+        <circle r="126"/><circle r="120"/><circle r="114"/><circle r="98"/>
+      </g>
+      <g stroke="#ddd7cc" fill="none" stroke-width="5" stroke-linecap="round">
+        <path d="M-171 -81A189 189 0 0 1 -111 -153M-134 -91Q-121 -111 -98 -129M134 132Q156 110 168 84"/>
+        <path d="M-118 -61Q-105 -87 -83 -104M98 96L108 84"/>
+      </g>
+      <circle r="85" fill="#ff5a36"/>
+      <circle r="76" fill="none" stroke="#f5f2ec" stroke-width="3"/>
+      <use xlink:href="#burst" fill="#ff9c82" transform="rotate(19)"/>
+      <circle r="23" fill="#f5f2ec"/>
+      <circle r="11" fill="#16151d"/>
+      <circle cx="-2" cy="-3" r="5" fill="#ddd7cc"/>
+    </g>
+
+    <!-- Tonearm, stylus, cue lever and playback controls. -->
+    <g transform="translate(234 -150)">
+      <circle cy="8" r="54" fill="#6b6873"/>
+      <circle r="53" fill="#16151d"/>
+      <circle r="41" fill="#a59fa8"/>
+      <circle r="31" fill="#16151d"/>
+      <g transform="rotate(22)">
+        <rect x="-24" y="-79" width="48" height="55" rx="7" fill="#16151d"/>
+        <path d="M-15 -72H16V-56H-15Z" fill="#ff9c82"/>
+        <path d="M0 -53V157Q0 197 -36 221L-89 263" fill="none" stroke="#16151d" stroke-width="24"/>
+        <path d="M-2 -51V154Q-2 196 -39 218L-92 260" fill="none" stroke="#f5f2ec" stroke-width="11"/>
+        <path d="M-2 -51V157" fill="none" stroke="#ddd7cc" stroke-width="4"/>
+        <circle r="22" fill="#f5f2ec"/>
+        <circle r="12" fill="#ff5a36"/>
+        <g transform="translate(-75 245) rotate(-37)">
+          <rect x="-47" y="-22" width="87" height="44" rx="8" fill="#16151d"/>
+          <path d="M-30 -22H26V12H-30Z" fill="#ff5a36"/>
+          <path d="M-18 -16H4V-11H-18Z" fill="#ff9c82"/>
+          <path d="M-22 16L0 52H13L-5 16Z" fill="#f5f2ec"/>
+        </g>
+      </g>
+    </g>
+    <circle cx="265" cy="14" r="38" fill="#16151d"/>
+    <circle cx="265" cy="8" r="32" fill="#f5f2ec"/>
+    <circle cx="265" cy="8" r="24" fill="#ff5a36"/>
+    <path d="M265 7L274 -14" stroke="#16151d" stroke-width="6"/>
+    <circle cx="205" cy="40" r="9" fill="#ff5a36"/>
+    <circle cx="205" cy="40" r="4" fill="#ff9c82"/>
+  </g>
+  <g fill="#16151d">
+    <path d="M63 44L136 21V83C136 108 96 110 96 95Q96 79 126 79V46L73 63V113C73 135 34 141 34 122Q34 107 63 106Z"/>
+    <use xlink:href="#note" transform="translate(189 55) rotate(21) scale(.89)"/>
+    <use xlink:href="#note" transform="translate(28 538) rotate(17) scale(.83)"/>
+  </g>
+  <use xlink:href="#spark" x="744" y="83" fill="#f5f2ec"/>
+  <use xlink:href="#spark" fill="#16151d" transform="translate(644 27) scale(.45)"/>
+  <use xlink:href="#spark" fill="#f5f2ec" transform="translate(41 425) scale(.68)"/>
+  <use xlink:href="#spark" fill="#f5f2ec" transform="translate(751 578) scale(.67)"/>
+  <g stroke="#16151d" fill="none" stroke-width="6" stroke-linecap="round">
+    <path d="M28 64L12 55M34 49L22 31M46 39V21"/>
+  </g>
+
+  <!-- Two admission stubs and headphones set down after a side. -->
+  <use xlink:href="#paper" transform="translate(577 728) rotate(9)" fill="#16151d"/>
+  <use xlink:href="#ticket" transform="translate(577 720) rotate(9)" color="#ddd7cc"/>
+  <use xlink:href="#paper" transform="translate(558 709) rotate(-12)" fill="#16151d"/>
+  <use xlink:href="#ticket" transform="translate(558 701) rotate(-12)" color="#f5f2ec"/>
+  <path d="M104 732Q39 820 174 820C305 820 340 778 394 806Q434 828 419 879" fill="none" stroke="#16151d" stroke-width="10"/>
+  <g transform="translate(201 718) rotate(14)">
+    <path d="M-135 3V-58A135 135 0 0 1 135 -58V3" stroke="#16151d" stroke-width="19" fill="none"/>
+    <path d="M-128 -85A131 131 0 0 1 128 -85" stroke="#16151d" stroke-width="51" stroke-linecap="round" fill="none"/>
+    <path d="M-129 -92A133 133 0 0 1 129 -92" stroke="#6b6873" stroke-width="31" stroke-linecap="round" fill="none"/>
+    <path d="M-125 -122A140 140 0 0 1 91 -165" stroke="#ddd7cc" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <use xlink:href="#headset" transform="translate(97 0) rotate(12)"/>
+    <use xlink:href="#headset" transform="translate(-97 0) scale(-1 1) rotate(12)"/>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "Start on blogTO",
+    "A scan inside Chrome",
+    "Check the active tab",
+    "From page to library",
+    "Three events in Zonzo"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "What happens between clicking Scan events and seeing your first Toronto listings in Zonzo?",
+      "source": "local-b4b00232c241c3a8d9.wav",
+      "start": 1.6,
+      "end": 7.65
+    },
+    {
+      "part": 1,
+      "text": "Open blogTO Events in Chrome. Once you see the listings, click Zonzo in the toolbar. That click gives the extension temporary access to this tab. Choose Scan events in the popup.",
+      "source": "local-aa37020d3be5eac50b.wav",
+      "start": 8.27,
+      "end": 21.095
+    },
+    {
+      "part": 2,
+      "text": "Follow the request through the design. The popup sends the window and tab numbers to the extension’s service worker. The worker arranges for a small piece of code to read the page inside Chrome.",
+      "source": "local-850cfacf4bfd9f834e.wav",
+      "start": 21.715,
+      "end": 34.69
+    },
+    {
+      "part": 3,
+      "text": "Look at the tab check here. The worker asks Chrome which tab is active again. Switch tabs before that check, and the numbers won’t match. Zonzo stops instead of reading the wrong page.",
+      "source": "local-da1166799faaa6dfd7.wav",
+      "start": 35.31,
+      "end": 47.185
+    },
+    {
+      "part": 4,
+      "text": "On a supported page, the parser reads rendered cards in an isolated environment. It removes common tracking parameters and keeps up to a hundred unique event links. It can do all of that without opening each listing or running AI.",
+      "source": "local-5e8c237af91b77509f.wav",
+      "start": 47.805,
+      "end": 63.305
+    },
+    {
+      "part": 5,
+      "text": "In this fictional example, we found three events. Chrome stores the originals locally. See the pending badges? Choose Summarize if you want Chrome’s on-device model to add a sentence and a category to each visible card.",
+      "source": "local-283287bdebb676c584.wav",
+      "start": 63.925,
+      "end": 78.35
+    }
+  ],
+  "duration": 78.69,
+  "hash": "c928fde5bb68306501c786ef1f7192104ae9bf61fa91540f3520f897ca4daef8"
+}

@@ -1,4 +1,9 @@
-# zonzo
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="extension/brand/logo-night.svg">
+    <img src="extension/brand/wordmark.svg" width="240" alt="Zonzo">
+  </picture>
+</h1>
 
 > A Chrome browser extension for discovering local events by scraping sites like blogTO and processing them directly in the browser with Google's Prompt API.
 
@@ -18,7 +23,7 @@
 
 - **Desktop Chrome 116 or newer** for scanning, browsing, saving and exporting. AI summaries are optional and depend on your Chrome version, hardware and model availability.
 - **Node.js 22.12 or newer** with npm for local builds and tests.
-- Check [Chrome's Prompt API documentation](https://developer.chrome.com/docs/ai/prompt-api) for device and model availability.
+- Check [Chrome's Prompt API documentation](https://developer.chrome.com/docs/ai/prompt-api) for device and model availability. The walkthrough demo also supports manual picks.
 
 ## Install and use Zonzo
 
@@ -47,6 +52,18 @@ npm test
 
 The suite builds the extension, audits the manifest, runs unit tests and drives Chromium with isolated profiles. It uses fictional blogTO fixtures and simulated model responses, so it works without a local model or a live event site. After changes, run `npm run build` and reload Zonzo in `chrome://extensions`.
 
+## Brand assets
+
+The [Magic Patterns logo sheet](https://www.magicpatterns.com/os/bX9WwkRFCjiHMen7WZ3pKt?file=vFP6DyAuW15h1jhRd32XJ3) defines the mark, wordmark and colours. After installing Playwright Chromium, run `npm run brand` to regenerate the SVGs and Chrome icons and refresh the demo copies. Then run `npm run build`. The extension bundles [Inter](extension/brand/inter-OFL.txt) and [JetBrains Mono](extension/brand/mono-OFL.txt) locally under the SIL Open Font License.
+
+## Journey videos
+
+[Watch all 24 journeys](docs/videos/journeys/README.md) or open [the offline player](docs/videos/journeys/index.html) in Chrome from your checkout. Each short film follows an action in the main extension through its browser behavior, code and detailed design. The player also opens the original screenshots at full resolution. The examples use fictional listings and simulated Prompt API responses.
+
+## Teaching demo
+
+[Watch the Toronto weekend walkthrough](docs/videos/01-zonzo-weekend/01-zonzo-weekend-1080p.mp4) or [try its separate unpacked Chrome demo](docs/videos/01-zonzo-weekend/README.md) to scan a sample page and plan two stops. The demo uses its own extension and example page.
+
 ## Repository Structure
 
 ```text
@@ -56,6 +73,7 @@ zonzo/
 ├── tests/                 # Node unit tests and manifest checks
 ├── browser/               # Playwright integration tests and local fixtures
 ├── tools/                 # Build and manifest audit tools
+├── docs/                  # Requirements, detailed designs and teaching demo
 ├── .agents/skills/        # Local agent skills for engineering, design, and mocks
 ├── .claude/skills/        # Mirrored skills for Claude Code
 ├── .github/               # Issue templates, PR template, and Copilot instructions

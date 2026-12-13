@@ -1,0 +1,62 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Scrape event listings
+
+interface SiteScraperAdapter {
+  +siteId: string
+  +hostPatterns: string[]
+  +matches(url: URL): boolean
+  +extractListings(doc: Document, maxItems: number): ScrapeResult
+}
+
+class BlogToEventAdapter {
+  +siteId: string
+  +hostPatterns: string[]
+  +matches(url: URL): boolean
+  +extractListings(doc: Document, maxItems: number): ScrapeResult
+}
+
+class AdapterRegistry {
+  -adapters: SiteScraperAdapter[]
+  +register(adapter: SiteScraperAdapter): void
+  +resolve(rawUrl: string): SiteScraperAdapter | null
+  +listSupportedDomains(): string[]
+}
+
+class ScrapeCoordinator {
+  -registry: AdapterRegistry
+  -defaultMaxItems: number
+  +scrapeActiveTab(tabId: number, url: string): Promise<ScrapeResult>
+}
+
+class ScrapeResult {
+  +siteId: string
+  +records: RawEventRecord[]
+  +skippedCount: number
+  +truncated: boolean
+  +warnings: string[]
+  +durationMs: number
+}
+
+class RawEventRecord {
+  +sourceUrl: string
+  +sourceSite: string
+  +rawTitle: string
+  +scrapedAt: string
+}
+
+BlogToEventAdapter ..|> SiteScraperAdapter : implements
+AdapterRegistry o-- SiteScraperAdapter : registers
+ScrapeCoordinator --> AdapterRegistry : resolves adapter via
+ScrapeCoordinator ..> ScrapeResult : returns
+ScrapeResult *-- RawEventRecord : contains
+@enduml

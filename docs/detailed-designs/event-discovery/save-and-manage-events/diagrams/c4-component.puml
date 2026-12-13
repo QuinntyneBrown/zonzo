@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Save and manage events
+
+Container_Boundary(ui, "Extension UI") {
+  Component(toolbar, "EventActionsToolbar", "UI component", "Offers clear unsaved, clear all, prune past, and export actions")
+}
+Container_Boundary(persistence, "Storage & Export Module") {
+  Component(repo, "EventStorageRepository", "TypeScript repository", "Performs deduplicated upsert, bookmark toggle, clear, and quota handling")
+  Component(exporter, "EventExporter", "TypeScript serializer", "Exports JSON and formula-safe CSV blobs locally")
+}
+Container_Boundary(storage, "Local Event Store") {
+  ComponentDb(store, "chrome.storage.local", "Chrome Storage API", "Persists StoredEvent entries keyed by sourceUrl")
+}
+
+Rel(toolbar, repo, "Invokes bookmark, delete, clear, and prune operations on")
+Rel(toolbar, exporter, "Requests JSON or CSV export from")
+Rel(repo, store, "Reads and writes event map in")
+@enduml

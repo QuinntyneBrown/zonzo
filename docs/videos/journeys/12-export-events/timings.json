@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "Choose what to export",
+    "From the feed to a file",
+    "Two file formats",
+    "A local download",
+    "Check the export count"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "How do you take a list of free outings from Zonzo into a spreadsheet?",
+      "source": "local-b1c02762b20cc85f62.wav",
+      "start": 1.6,
+      "end": 6.025
+    },
+    {
+      "part": 1,
+      "text": "Set Cost to Free. In our sample, that leaves two events. Open Manage and look at the export menu. Current results follows the filters. All saved events includes every bookmark, even those outside this view.",
+      "source": "local-f3bddd889742ba4c42.wav",
+      "start": 6.645,
+      "end": 20.995
+    },
+    {
+      "part": 2,
+      "text": "The interface passes the chosen records to the exporter. Everything happens inside Chrome. The file can include original listing details alongside any saved AI summaries, tags and bookmark information. You don’t need to run the model first.",
+      "source": "local-e0678b9428e2efb73b.wav",
+      "start": 21.615,
+      "end": 38.115
+    },
+    {
+      "part": 3,
+      "text": "Choose JSON to keep structured records, including lists of tags. Choose CSV for rows and columns. The code quotes each cell and adds a protective apostrophe when a spreadsheet might read the value as a formula.",
+      "source": "local-5d9747850fa305a42f.wav",
+      "start": 38.735,
+      "end": 53.36
+    },
+    {
+      "part": 4,
+      "text": "For this example, leave Current results selected and choose Export CSV. Zonzo builds the file in memory, creates a temporary address and asks Chrome to download it. The browser can save the file locally.",
+      "source": "local-0104cc484ecb56682f.wav",
+      "start": 53.98,
+      "end": 68.33
+    },
+    {
+      "part": 5,
+      "text": "Check the confirmation against your filtered count. Two events went into the download. Look for the Zonzo file in Chrome’s downloads. You can change filters now without changing what’s already in that file.",
+      "source": "local-2f87cde7cfbe0f0023.wav",
+      "start": 68.95,
+      "end": 82.05
+    }
+  ],
+  "duration": 82.39,
+  "hash": "f0c8a87623c5f8c103e74d9fb00fb831ab104fc61304fe581abdfc222cbefc14"
+}

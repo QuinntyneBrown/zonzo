@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "Follow the focus ring",
+    "How the feed responds",
+    "Return to the control",
+    "Keyboard controls",
+    "A saved card in focus"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "Can you scan a page and save a favorite without touching the mouse?",
+      "source": "local-0a594976d584d3ddb0.wav",
+      "start": 1.6,
+      "end": 5.825
+    },
+    {
+      "part": 1,
+      "text": "With blogTO Events open, use Chrome’s toolbar to open Zonzo. Press Tab until Scan events has focus, then press Enter. Once the cards appear, tab to the search box. Type jazz to narrow the list.",
+      "source": "local-bf01cb581334c14605.wav",
+      "start": 6.445,
+      "end": 20.945
+    },
+    {
+      "part": 2,
+      "text": "The feed uses standard browser controls. Tab moves between them, and the arrow keys change a focused list of choices. In a narrow view, expand Filters with Space. Escape inside the form closes those choices and returns focus to Filters.",
+      "source": "local-49b70c54cf689feb8a.wav",
+      "start": 21.565,
+      "end": 38.165
+    },
+    {
+      "part": 3,
+      "text": "Watch what happens when a card changes. The feed remembers the focused control. If the card gets replaced, Zonzo finds the same button on the new copy. If it drops out of the results, focus can move to the count.",
+      "source": "local-fb6682026c63da89b4.wav",
+      "start": 38.785,
+      "end": 52.985
+    },
+    {
+      "part": 4,
+      "text": "Press Space on a bookmark to toggle it. Use Enter on the title to open the source. Shift and Tab together move back. You can also reach Summarize by keyboard when Chrome’s AI is ready and work is pending.",
+      "source": "local-e90c0ce5dd3faf0a08.wav",
+      "start": 53.605,
+      "end": 67.63
+    },
+    {
+      "part": 5,
+      "text": "Here the bookmark is filled and the focus ring stays on the control. To manage the library, tab to Manage and press Enter. You can review export choices there and press Escape to close the dialog.",
+      "source": "local-f31c7e642c832d1bc4.wav",
+      "start": 68.25,
+      "end": 81.55
+    }
+  ],
+  "duration": 81.89,
+  "hash": "46b06b922b17758d5b17d82fa5753ac01025bfcfd806c25a8a1bca4431ee025f"
+}

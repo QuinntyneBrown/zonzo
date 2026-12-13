@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "Choose the visible events",
+    "One event per session",
+    "A structured reply",
+    "What Chrome returns",
+    "Compare the cards"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "Which of these three events is free, and what would you actually do there?",
+      "source": "local-a0fd8a0a1b0dddacf2.wav",
+      "start": 1.6,
+      "end": 5.875
+    },
+    {
+      "part": 1,
+      "text": "Scan the listings in Zonzo. The originals are already readable. Select Summarize and keep this view open. The number on that button counts visible events still waiting for a usable summary.",
+      "source": "local-71b5d8bcafef52fbc8.wav",
+      "start": 6.495,
+      "end": 19.145
+    },
+    {
+      "part": 2,
+      "text": "The extension page asks Chrome’s Prompt API for an on-device session. The processor handles one event at a time. Each gets a fresh conversation, so the previous listing can’t influence the next through chat history.",
+      "source": "local-1c995f672015a292d9.wav",
+      "start": 19.765,
+      "end": 34.59
+    },
+    {
+      "part": 3,
+      "text": "Here’s the shape of the answer. A short summary, a category, a start date, a free admission flag, and up to five tags. An unknown price or date can come back empty.",
+      "source": "local-66d82dc4df5515dfd7.wav",
+      "start": 35.21,
+      "end": 46.685
+    },
+    {
+      "part": 4,
+      "text": "Zonzo keeps instructions separate from the listing facts. It leaves your bookmarks out of the prompt. The validator checks the five fields and asks once for a correction if the reply has the wrong format.",
+      "source": "local-b6e3a76ece21bf7055.wav",
+      "start": 47.305,
+      "end": 60.33
+    },
+    {
+      "part": 5,
+      "text": "These sample replies are simulated. Compare the new category and price on Jazz Night with Paint Night. You can spot the free show quickly. Follow a title to check the actual terms before heading out.",
+      "source": "local-d77a8146221525fb78.wav",
+      "start": 60.95,
+      "end": 73.875
+    }
+  ],
+  "duration": 74.215,
+  "hash": "8df0c93243ee205abf4fd9c8d067a2e21db934c9482b7bd5e73fb0704c1e9d21"
+}

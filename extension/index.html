@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zonzo · Toronto events</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="icon16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icon32.png">
+  <link rel="stylesheet" href="brand/fonts.css">
   <script type="module" src="main.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -13,7 +16,12 @@
     <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
   </svg>
   <header>
-    <h1><img src="mark.svg" width="36" height="36" alt="">Zonzo</h1>
+    <h1>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="brand/logo-night.svg">
+        <img src="brand/logo.svg" alt="Zonzo">
+      </picture>
+    </h1>
     <span class="city">Toronto</span>
     <nav aria-label="Views and settings">
       <button id="panel" class="icon" aria-label="Open side panel" title="Open side panel" hidden>

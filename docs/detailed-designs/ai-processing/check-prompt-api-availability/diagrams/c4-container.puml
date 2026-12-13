@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Check Prompt API availability
+
+Person(user, "Chrome user", "Reviews AI status or cancels model download")
+System_Boundary(zonzo, "zonzo Chrome Extension") {
+  Container(ui, "Extension UI", "HTML / TypeScript", "Renders AI status banner, progress bar, and raw fallback notice")
+  Container(aiModule, "In-Browser AI Module", "TypeScript", "Checks LanguageModel availability and monitors downloads")
+  ContainerDb(storage, "Local Event Store", "chrome.storage.local", "Retains raw scraped events when AI is unavailable")
+}
+System_Ext(chromeAi, "Chrome Built-in AI", "LanguageModel runtime")
+
+Rel(user, ui, "Inspects status and controls download in")
+Rel(ui, aiModule, "Requests capability check and download monitor")
+Rel(aiModule, chromeAi, "Calls availability() and create(monitor)", "Prompt API")
+Rel(ui, storage, "Reads raw events during fallback from", "chrome.storage.local")
+@enduml

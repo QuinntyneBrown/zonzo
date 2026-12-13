@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Save and manage events
+
+Person(user, "Chrome user", "Bookmarks, deletes, clears, and exports local events")
+System(zonzo, "zonzo", "Chrome extension persisting and exporting local events on-device")
+
+Rel(user, zonzo, "Bookmarks, clears, and exports events using")
+@enduml

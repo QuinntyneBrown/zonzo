@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "An unsupported page",
+    "A limited scan request",
+    "Check the current site",
+    "Back to a supported page",
+    "Ready to scan"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "Why is Scan events disabled on this page, and how do you turn it on?",
+      "source": "local-079804caac22a88126.wav",
+      "start": 1.6,
+      "end": 6.275
+    },
+    {
+      "part": 1,
+      "text": "Open Zonzo from the Chrome toolbar while you’re on an unrelated site. The popup offers a link to blogTO Events. Your existing library is still available, even while the scan button is disabled.",
+      "source": "local-2333021dc29b2bc7cd.wav",
+      "start": 6.895,
+      "end": 20.67
+    },
+    {
+      "part": 2,
+      "text": "Zonzo supports the events section of blogTO over a secure connection. The browser gives temporary tab access through your toolbar action. The extension checks the page against its supported addresses before trying to read any event cards.",
+      "source": "local-274c87b82100fb7643.wav",
+      "start": 21.29,
+      "end": 37.615
+    },
+    {
+      "part": 3,
+      "text": "Here the scan controls ask Chrome for the active tab in the current window. The registry looks for a matching site adapter. Without a match the button stays disabled and Zonzo shows a route to the events page.",
+      "source": "local-f4df4b89da781d14a0.wav",
+      "start": 38.235,
+      "end": 51.81
+    },
+    {
+      "part": 4,
+      "text": "Follow the blogTO Events link. Wait for listings to load, then click the Zonzo toolbar icon again on that tab. The new toolbar action gives access to the page you actually want to scan.",
+      "source": "local-252b578bdf7efcbd3a.wav",
+      "start": 52.43,
+      "end": 65.755
+    },
+    {
+      "part": 5,
+      "text": "Look for Ready to scan blogTO. Now choose Scan events. The worker checks the tab again before reading it. AI is optional and only comes into play if you ask for summaries after import.",
+      "source": "local-f77aedd8d1ed2c7c71.wav",
+      "start": 66.375,
+      "end": 79.425
+    }
+  ],
+  "duration": 79.765,
+  "hash": "036af7a0a3d1e5a591af9bf5caa3ab1527b6fa58c2cfceeeca7b28b4e01e23f0"
+}

@@ -1,0 +1,14 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Extract event details
+
+System_Boundary(zonzo, "zonzo Chrome Extension") {
+  Container(content, "Scraper Content Script", "TypeScript", "Parses event cards, sanitizes text, and canonicalizes URLs")
+  Container(worker, "Background Service Worker", "TypeScript / MV3", "Receives normalized RawEventRecord batches")
+}
+System_Ext(tabDom, "Active Tab DOM", "Event card elements on a supported local event site")
+
+Rel(content, tabDom, "Reads card nodes and anchor attributes from", "DOM API")
+Rel(content, worker, "Returns normalized RawEventRecord list to", "chrome.scripting result")
+@enduml

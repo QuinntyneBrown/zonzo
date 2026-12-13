@@ -1,0 +1,69 @@
+@startuml
+title UML sequence behaviour — Structure and summarize events
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Chrome user" as user
+box "Frontend — Extension UI" #E0F2FE
+  participant "AiProcessingPanel" as ui
+end box
+box "Extension — In-Browser AI Module" #ECFDF3
+  participant "EventAiBatchProcessor" as batch
+  participant "EventPromptBuilder" as builder
+  participant "ProcessedEventValidator" as validator
+end box
+box "Browser — Chrome Platform and Storage" #FFF4E5
+  participant "LanguageModel Session" as lm
+  database "chrome.storage.local" as store
+end box
+
+user -> ui : Start AI structuring on scraped events
+ui -> batch : processBatch(records, onProgress)
+batch -> lm : LanguageModel.create(systemPrompt, signal)
+lm --> batch : session
+loop For each RawEventRecord in batch
+  opt User clicks Cancel
+    user -> ui : Cancel processing
+    ui -> batch : cancel() -> abortController.abort() (L2-NFR-002)
+    batch -> lm : session.destroy() within 500 ms (L2-NFR-002)
+    batch --> ui : Partial results preserved
+  end
+  batch -> builder : buildPrompt(raw) with length caps & delimiters (L2-AI-004)
+  builder --> batch : Delimited prompt + responseConstraint schema
+  batch -> lm : session.prompt(prompt, { responseConstraint, signal }) (L2-AI-003)
+  lm --> batch : JSON response
+  batch -> validator : validate(json, raw) (L2-AI-003, L2-AI-004)
+  alt Invalid JSON or schema violation
+    validator --> batch : null
+    batch -> lm : Retry once with corrective prompt (L2-AI-003)
+    lm --> batch : Retry JSON response
+    batch -> validator : validate(retryJson, raw)
+    alt Still invalid
+      validator --> batch : Fallback ProcessedEvent(processingStatus="ai_failed")
+    else Valid on retry
+      validator --> batch : Valid ProcessedEvent(processingStatus="processed")
+    end
+  else Valid schema and taxonomy
+    validator --> batch : Valid ProcessedEvent(processingStatus="processed")
+  end
+  batch -> store : Upsert event incrementally
+  store --> batch : Stored
+  batch --> ui : onProgress(processedCount, totalCount)
+  ui --> user : Update live progress indicator
+end
+batch -> lm : session.destroy() on completion (L2-NFR-002)
+batch --> ui : Batch complete
+ui --> user : Announce completion
+@enduml

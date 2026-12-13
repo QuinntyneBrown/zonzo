@@ -1,0 +1,10 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Browse and filter events
+
+Person(user, "Chrome user", "Searches, filters, and browses discovered local events")
+System(zonzo, "zonzo", "Chrome extension presenting a responsive, accessible local event feed")
+
+Rel(user, zonzo, "Browses, searches, and filters events using")
+@enduml

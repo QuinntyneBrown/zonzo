@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Check Prompt API availability
+
+Person(user, "Chrome user", "Views AI readiness and model download progress")
+System(zonzo, "zonzo", "Chrome extension that checks local AI availability and falls back gracefully")
+System_Ext(chromeAi, "Chrome Built-in AI", "On-device Google Prompt API (LanguageModel) runtime in Chrome")
+
+Rel(user, zonzo, "Opens extension and checks AI status in")
+Rel(zonzo, chromeAi, "Queries availability and download progress from", "LanguageModel API")
+@enduml

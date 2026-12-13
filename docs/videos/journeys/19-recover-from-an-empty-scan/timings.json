@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "A scan finds nothing",
+    "What the browser can see",
+    "Read the scan report",
+    "Choose when to retry",
+    "A successful second scan"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "Zonzo recognizes the site but finds zero events. What should you check before trying again?",
+      "source": "local-06bf88407562d3b131.wav",
+      "start": 1.6,
+      "end": 8.05
+    },
+    {
+      "part": 1,
+      "text": "Read the message next to the scan controls. No events found means the scan finished without collecting a usable listing. That’s different from an unsupported page, where you can’t start the scan at all.",
+      "source": "local-143f8d63b531a5c392.wav",
+      "start": 8.67,
+      "end": 21.145
+    },
+    {
+      "part": 2,
+      "text": "The worker runs an event parser inside the active Chrome tab. That parser looks at the page as it exists when you click. A calendar that’s still loading may have dates and navigation but no event cards yet.",
+      "source": "local-c1defbcd2e0ec544c1.wav",
+      "start": 21.765,
+      "end": 35.04
+    },
+    {
+      "part": 3,
+      "text": "Here the interface counts the returned records. Zero triggers a suggestion to wait or change the date. If the parser skipped a card without a usable link, the message can also show how many it skipped.",
+      "source": "local-e6883a2925665f5901.wav",
+      "start": 35.66,
+      "end": 48.635
+    },
+    {
+      "part": 4,
+      "text": "Look back at blogTO. Wait for event titles to appear, or choose a date with listings. Open Zonzo again and select Scan events. With nothing imported on the first try, there was nothing new for AI to summarize.",
+      "source": "local-67a03cd2d14b4f04ba.wav",
+      "start": 49.255,
+      "end": 63.905
+    },
+    {
+      "part": 5,
+      "text": "Our example now shows three events. Check the count and the titles before you start summarizing. If a page still returns nothing, try opening one event directly and scanning its detail page.",
+      "source": "local-34c30c21e38cd25e10.wav",
+      "start": 64.525,
+      "end": 77.675
+    }
+  ],
+  "duration": 78.015,
+  "hash": "9569f71563a9a1730ffc5d7b9463a3a11ca49043d479464ac59e9c2b3ed9b648"
+}

@@ -1,0 +1,67 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Structure and summarize events
+
+enum EventCategory {
+  Music
+  FoodAndDrink
+  ArtsAndCulture
+  Comedy
+  Community
+  SportsAndOutdoors
+  Nightlife
+  Markets
+  Other
+}
+
+enum ProcessingStatus {
+  raw
+  processed
+  ai_failed
+}
+
+class ProcessedEvent {
+  +sourceUrl: string
+  +rawTitle: string
+  +summary: string | null
+  +startDateIso: string | null
+  +category: EventCategory
+  +isFree: boolean | null
+  +tags: string[]
+  +processingStatus: ProcessingStatus
+}
+
+class EventPromptBuilder {
+  +maxTitleChars: number
+  +maxDescriptionChars: number
+  +buildPrompt(raw: RawEventRecord): string
+  +getResponseSchema(): object
+}
+
+class ProcessedEventValidator {
+  +validate(rawJson: string, source: RawEventRecord): ProcessedEvent | null
+}
+
+class EventAiBatchProcessor {
+  -builder: EventPromptBuilder
+  -validator: ProcessedEventValidator
+  -abortController: AbortController | null
+  +processBatch(records: RawEventRecord[], onProgress: (done: number, total: number) => void): Promise<ProcessedEvent[]>
+  +cancel(): void
+}
+
+EventAiBatchProcessor --> EventPromptBuilder : builds prompts via
+EventAiBatchProcessor --> ProcessedEventValidator : validates output via
+EventAiBatchProcessor ..> ProcessedEvent : produces
+ProcessedEvent --> EventCategory : has
+ProcessedEvent --> ProcessingStatus : has
+@enduml

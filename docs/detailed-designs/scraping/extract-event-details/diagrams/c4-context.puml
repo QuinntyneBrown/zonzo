@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Extract event details
+
+Person(user, "Chrome user", "Browses local event listings in Chrome")
+System(zonzo, "zonzo", "Chrome extension that normalizes scraped event fields and URLs locally")
+System_Ext(eventSite, "Local event website", "External event website such as blogTO containing event cards")
+
+Rel(user, zonzo, "Triggers event extraction via")
+Rel(zonzo, eventSite, "Reads event card markup from", "DOM API")
+@enduml
