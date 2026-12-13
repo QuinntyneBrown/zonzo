@@ -1,0 +1,57 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Browse and filter events
+
+enum DateWindow {
+  Today
+  ThisWeekend
+  ThisWeek
+  AllUpcoming
+}
+
+enum CostFilter {
+  All
+  Free
+  Paid
+}
+
+class EventFilterState {
+  +searchQuery: string
+  +dateWindow: DateWindow
+  +category: string | null
+  +costFilter: CostFilter
+  +savedOnly: boolean
+}
+
+class EventQueryEngine {
+  +filter(events: ProcessedEvent[], state: EventFilterState, now: Date): ProcessedEvent[]
+}
+
+class LiveStatusAnnouncer {
+  +announce(message: string): void
+}
+
+class EventFeedView {
+  -filterState: EventFilterState
+  -queryEngine: EventQueryEngine
+  -announcer: LiveStatusAnnouncer
+  +loadEvents(): Promise<void>
+  +applyFilter(patch: Partial<EventFilterState>): void
+  +resetFilters(): void
+}
+
+EventFeedView --> EventFilterState : maintains
+EventFeedView --> EventQueryEngine : filters via
+EventFeedView --> LiveStatusAnnouncer : announces via
+EventFilterState --> DateWindow : has
+EventFilterState --> CostFilter : has
+@enduml

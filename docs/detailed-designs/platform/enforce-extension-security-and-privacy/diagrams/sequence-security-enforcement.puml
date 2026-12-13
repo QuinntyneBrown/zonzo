@@ -1,0 +1,39 @@
+@startuml
+title UML sequence behaviour — Enforce extension security and privacy
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Chrome user" as user
+box "Frontend — Extension UI" #E0F2FE
+  participant "EventCardComponent" as card
+  participant "SafeRenderGuard" as guard
+  participant "ExternalLinkValidator" as linkVal
+end box
+box "Browser — Chrome MV3 Runtime" #FFF4E5
+  participant "Manifest & CSP Policy" as csp
+end box
+
+csp -> card : Load extension UI under strict MV3 CSP (no unsafe-eval, no remote scripts) (L2-NFR-001)
+card -> guard : asPlainText(untrustedTitle, untrustedSummary) (L2-NFR-001)
+guard --> card : Plain text bound via textContent (HTML tags escaped)
+card -> linkVal : validateHref(sourceUrl) (L2-NFR-001)
+alt Unsafe scheme (javascript:, data:)
+  linkVal --> card : null
+  card -> card : Render unlinked title text
+else Valid http: or https: URL
+  linkVal --> card : Verified URL + rel="noopener noreferrer"
+  card --> user : Render safe external link
+end
+@enduml

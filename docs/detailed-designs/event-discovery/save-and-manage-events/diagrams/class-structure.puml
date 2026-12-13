@@ -1,0 +1,53 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Save and manage events
+
+enum ExportFormat {
+  json
+  csv
+}
+
+class StoredEvent {
+  +sourceUrl: string
+  +rawTitle: string
+  +summary: string | null
+  +category: string
+  +isSaved: boolean
+  +savedAt: string | null
+  +scrapedAt: string
+}
+
+class StorageQuotaError {
+  +message: string
+  +bytesInUse: number
+}
+
+class EventStorageRepository {
+  +upsertBatch(events: ProcessedEvent[]): Promise<StoredEvent[]>
+  +toggleBookmark(sourceUrl: string): Promise<StoredEvent>
+  +deleteEvent(sourceUrl: string): Promise<void>
+  +clearUnsaved(): Promise<number>
+  +clearAll(): Promise<void>
+  +prunePastEvents(cutoffIso: string): Promise<number>
+}
+
+class EventExporter {
+  +serialize(events: StoredEvent[], format: ExportFormat): Blob
+  +neutralizeCsvCell(value: string): string
+  +triggerLocalDownload(blob: Blob, filename: string): void
+}
+
+EventStorageRepository ..> StoredEvent : persists
+EventStorageRepository ..> StorageQuotaError : throws on quota limit
+EventExporter ..> StoredEvent : serializes
+EventExporter ..> ExportFormat : formats as
+@enduml

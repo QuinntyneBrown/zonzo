@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 239.75 48" role="img" aria-label="Zonzo">
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#16151d"/>
+  <path d="M17 19 H43 L19 43 H33" fill="none" stroke="#ff5a36" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="45" cy="43" r="6" fill="#f5f2ec"/>
+</svg>
+<g transform="translate(64 5)">
+<svg xmlns="http://www.w3.org/2000/svg" width="175.75" height="38" viewBox="0 20 296 64">
+  <g fill="none" stroke="#16151d" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 31 H41 L7 73 H41"/>
+    <circle cx="86" cy="52" r="21"/>
+    <path d="M131 73 V48 A17 17 0 0 1 165 48 V73"/>
+    <path d="M189 31 H223 L189 73 H223"/>
+  </g>
+  <circle cx="268" cy="52" r="21" fill="none" stroke="#f5f2ec" stroke-width="14"/>
+  <circle cx="268" cy="52" r="6" fill="#f5f2ec"/>
+</svg>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Browse and filter events
+
+Container_Boundary(ui, "Extension UI") {
+  Component(feed, "EventFeedView", "UI view", "Renders responsive layout, empty state, and match count")
+  Component(filterBar, "EventFilterBar", "UI component", "Captures search query and facet selections")
+  Component(card, "EventCardComponent", "UI component", "Displays event metadata, summary, and raw fallback badge")
+  Component(query, "EventQueryEngine", "TypeScript service", "Filters events by search and facets with logical AND")
+  Component(announcer, "LiveStatusAnnouncer", "A11y helper", "Publishes updates to aria-live polite region")
+}
+
+Rel(feed, filterBar, "Renders and listens to filter changes from")
+Rel(feed, query, "Computes matching event list via")
+Rel(feed, card, "Renders each matching event with")
+Rel(feed, announcer, "Announces status and result changes through")
+@enduml

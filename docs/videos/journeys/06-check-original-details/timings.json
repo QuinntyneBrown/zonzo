@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "Follow the title",
+    "The browser boundary",
+    "Check the destination",
+    "A link you control",
+    "At the original listing"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "Before you leave for Jazz Night, where can you check the time and admission?",
+      "source": "local-92a1545e1af5e19a1d.wav",
+      "start": 1.6,
+      "end": 6.025
+    },
+    {
+      "part": 1,
+      "text": "Go to the event card in Zonzo and select its title. The bookmark beside the price keeps a favorite. The title is the control that takes you back to the original event page.",
+      "source": "local-16e854177c5895440b.wav",
+      "start": 6.645,
+      "end": 18.12
+    },
+    {
+      "part": 2,
+      "text": "The design separates what the extension displays from the site you choose to visit. A scan stores the source address alongside the event facts. An AI summary can change the description you see, but it never supplies that destination.",
+      "source": "local-b994f04cae951c8b93.wav",
+      "start": 18.74,
+      "end": 33.865
+    },
+    {
+      "part": 3,
+      "text": "Here’s the check before Zonzo makes a link. The address has to parse as a web address using HTTP or HTTPS, without an embedded username or password. A rejected address leaves a plain text title.",
+      "source": "local-0f64aa7d6dd046a66b.wav",
+      "start": 34.485,
+      "end": 49.735
+    },
+    {
+      "part": 4,
+      "text": "Chrome opens the accepted link in a new tab. The page doesn’t get a reference back to the extension window or a referrer from the link. Opening it alone leaves your stored copy unchanged.",
+      "source": "local-dcd13ba7f8ea26d7ff.wav",
+      "start": 50.355,
+      "end": 62.58
+    },
+    {
+      "part": 5,
+      "text": "Here’s our fictional listing for Jazz Night. Compare the date, the venue and the price with your card. If the organizer changed anything, open Zonzo on that page and scan again to refresh your copy.",
+      "source": "local-eae2538987b0733ebf.wav",
+      "start": 63.2,
+      "end": 76.5
+    }
+  ],
+  "duration": 76.84,
+  "hash": "c33282c29c7c021e8c5ccb5baaf423ebe02a3dac7dd1453e4dfefa7020da91ec"
+}

@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "Bookmark Jazz Night",
+    "One shared record",
+    "A reversible change",
+    "Where the bookmark lives",
+    "Your shortlist"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "Found a show you like? Here’s how to keep it handy in Zonzo.",
+      "source": "local-1e1a19f6ca6ba4cd80.wav",
+      "start": 1.6,
+      "end": 5.6
+    },
+    {
+      "part": 1,
+      "text": "Find Jazz Night in the Chrome extension. Select the bookmark near the price on its card. Watch the icon fill in and check the number beside Saved. That number counts bookmarks across the library.",
+      "source": "local-8d28e3a3d501abdaeb.wav",
+      "start": 6.22,
+      "end": 19.245
+    },
+    {
+      "part": 2,
+      "text": "The design puts bookmarks in Chrome’s local extension storage. The popup, side panel and full tab all use the same event record. Saving a pick in one view can update another view that’s already open.",
+      "source": "local-9b695448b718f08006.wav",
+      "start": 19.865,
+      "end": 33.34
+    },
+    {
+      "part": 3,
+      "text": "The storage code looks up the card by its source address, flips the saved flag and records the time. Select the bookmark again and the same operation clears both the flag and the time.",
+      "source": "local-cc8cd58e0f46cc6f27.wav",
+      "start": 33.96,
+      "end": 46.135
+    },
+    {
+      "part": 4,
+      "text": "The original card stays in place. Even when you request an AI summary later, the write checks the current bookmark before it updates the record. Your pick stays saved while the description changes.",
+      "source": "local-1b720d929ea20714af.wav",
+      "start": 46.755,
+      "end": 59.43
+    },
+    {
+      "part": 5,
+      "text": "Select Saved to see just your picks. In our example there’s one, Jazz Night. Remove its bookmark and it drops out of this view. Turn Saved off to find it again in the full library.",
+      "source": "local-62a31fa7a9adffffd5.wav",
+      "start": 60.05,
+      "end": 71.65
+    }
+  ],
+  "duration": 71.99,
+  "hash": "19c84fad256478ced62900feac1930b38dbbba3824930925aa0d96a6234081f7"
+}

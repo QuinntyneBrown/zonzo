@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Check Prompt API availability
+
+Container_Boundary(ui, "Extension UI") {
+  Component(banner, "AiStatusBanner", "UI component", "Displays status, progress bar, and cancel button")
+}
+Container_Boundary(aiModule, "In-Browser AI Module") {
+  Component(availSvc, "PromptApiAvailabilityService", "TypeScript service", "Queries LanguageModel.availability() and maps status")
+  Component(dlCtrl, "ModelDownloadController", "TypeScript controller", "Tracks downloadprogress events and manages AbortController")
+}
+
+Rel(banner, availSvc, "Requests availability status from")
+Rel(availSvc, dlCtrl, "Delegates monitored model download to")
+Rel(banner, dlCtrl, "Triggers cancel() on user abort")
+@enduml

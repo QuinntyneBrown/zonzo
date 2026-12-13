@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Save and manage events
+
+Person(user, "Chrome user", "Manages saved events and downloads exports")
+System_Boundary(zonzo, "zonzo Chrome Extension") {
+  Container(ui, "Extension UI", "HTML / TypeScript", "Bookmark toggles, clear actions, quota banner, and export triggers")
+  Container(persistence, "Storage & Export Module", "TypeScript", "Deduplicated upsert, bookmark updates, and JSON/CSV export")
+  ContainerDb(storage, "Local Event Store", "chrome.storage.local", "Keyed by canonical sourceUrl")
+}
+
+Rel(user, ui, "Toggles bookmarks, clears, or exports in")
+Rel(ui, persistence, "Calls repository and exporter methods on")
+Rel(persistence, storage, "Reads and writes StoredEvent map in", "chrome.storage.local")
+@enduml

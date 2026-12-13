@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "One summary finished",
+    "One write per event",
+    "Release the session",
+    "What cancellation keeps",
+    "Resume when ready"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "One summary is ready, but you have to go. What happens if you stop now?",
+      "source": "local-244a1a8affcdb2d47d.wav",
+      "start": 1.6,
+      "end": 6.475
+    },
+    {
+      "part": 1,
+      "text": "Here Zonzo is processing three sample listings in Chrome. Wait for the counter to show one completed event. The Cancel button next to the progress bar controls the active AI run.",
+      "source": "local-96fd78fe56d756fbe9.wav",
+      "start": 7.095,
+      "end": 19.895
+    },
+    {
+      "part": 2,
+      "text": "Follow the loop in the design. The processor handles each listing in its own model conversation, checks the reply and saves the result in local storage before advancing the counter. Completed work is already in local storage by the time you see progress.",
+      "source": "local-d12542eeeaf4099024.wav",
+      "start": 20.515,
+      "end": 37.64
+    },
+    {
+      "part": 3,
+      "text": "Select Cancel. The controller sends an abort signal and releases the model sessions it holds. It also handles a session that finishes opening late, destroying it if the run has already been cancelled.",
+      "source": "local-360cc06f715763d7a7.wav",
+      "start": 38.26,
+      "end": 51.585
+    },
+    {
+      "part": 4,
+      "text": "The finished summary stays with its event. The other listings still have their original text. Even closing the extension view triggers cancellation, so keep that page open whenever you want the entire batch to finish.",
+      "source": "local-7d324b9b8b4db532fe.wav",
+      "start": 52.205,
+      "end": 66.205
+    },
+    {
+      "part": 5,
+      "text": "Check the cancellation message and the number beside Summarize. In this example, two visible cards still need attention. Next time you select that button, Zonzo can skip the card that already has a summary.",
+      "source": "local-831f2f706b1d5e0a0d.wav",
+      "start": 66.825,
+      "end": 80.475
+    }
+  ],
+  "duration": 80.815,
+  "hash": "b6991bbb51b1c4c99745bb148488508c2773232d43dd4d428aea11588dfc00cf"
+}

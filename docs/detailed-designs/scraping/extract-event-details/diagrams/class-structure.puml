@@ -1,0 +1,58 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Extract event details
+
+enum SkipReason {
+  MISSING_IDENTITY
+  UNSAFE_URL_SCHEME
+  INVALID_URL
+}
+
+class RawEventRecord {
+  +sourceUrl: string
+  +sourceSite: string
+  +rawTitle: string
+  +rawDateText: string | null
+  +rawVenue: string | null
+  +rawNeighborhood: string | null
+  +rawPriceText: string | null
+  +rawDescription: string | null
+  +scrapedAt: string
+}
+
+class ParseOutcome {
+  +record: RawEventRecord | null
+  +skipReason: SkipReason | null
+}
+
+class EventCardParser {
+  -sanitizer: TextSanitizer
+  -canonicalizer: UrlCanonicalizer
+  +parseCard(card: Element, pageOrigin: string, siteId: string): ParseOutcome
+}
+
+class TextSanitizer {
+  +toPlainText(raw: string | null): string | null
+  +collapseWhitespace(input: string): string
+}
+
+class UrlCanonicalizer {
+  -trackingParams: string[]
+  +canonicalize(href: string, pageOrigin: string): string | null
+}
+
+EventCardParser --> TextSanitizer : sanitizes text via
+EventCardParser --> UrlCanonicalizer : canonicalizes links via
+EventCardParser ..> ParseOutcome : returns
+ParseOutcome --> RawEventRecord : holds
+ParseOutcome --> SkipReason : reports
+@enduml

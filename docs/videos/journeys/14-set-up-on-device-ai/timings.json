@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "The download prompt",
+    "Ask Chrome about AI",
+    "Four possible states",
+    "From setup to summaries",
+    "Watch the progress bar"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "Zonzo has your listings. What has to happen before Chrome can summarize them on this device?",
+      "source": "local-1114eb7df67d240e9f.wav",
+      "start": 1.6,
+      "end": 7.975
+    },
+    {
+      "part": 1,
+      "text": "Start with an event that still needs a summary. Check the message above the cards. In this example Chrome offers a model download. You can keep browsing the originals for as long as you like before starting.",
+      "source": "local-4d6988748dadb6644f.wav",
+      "start": 8.595,
+      "end": 21.645
+    },
+    {
+      "part": 2,
+      "text": "The extension page schedules a capability check while the browser is idle. The service asks Chrome’s Prompt API about English text input and output. This check runs separately from loading your library.",
+      "source": "local-ccd1ce5bb72b761f21.wav",
+      "start": 22.265,
+      "end": 36.165
+    },
+    {
+      "part": 3,
+      "text": "Look at the four possible states. A ready model lets you summarize immediately. A downloadable one needs your action. An active download can show progress. If the service is unavailable, Zonzo leaves the original listings accessible.",
+      "source": "local-a9905dbbd2ae17e12c.wav",
+      "start": 36.785,
+      "end": 52.985
+    },
+    {
+      "part": 4,
+      "text": "Choose Download and run when you’re ready. Chrome manages the model files. Zonzo listens for progress, converts it to a percentage and ignores updates that would move the bar backwards. Keep this view open for the run.",
+      "source": "local-b73d5709a995e95540.wav",
+      "start": 53.605,
+      "end": 67.88
+    },
+    {
+      "part": 5,
+      "text": "Our simulated download is at forty five percent. Choose Cancel to stop this run, or wait and the processor will start on your visible pending events. The model does that work locally in Chrome.",
+      "source": "local-0067e4a902c051873e.wav",
+      "start": 68.5,
+      "end": 81.35
+    }
+  ],
+  "duration": 81.69,
+  "hash": "c61d103d918b6bca0cf15b5281b45ff95fe5688b011bec782daa41e3bc4e44e9"
+}

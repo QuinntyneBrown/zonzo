@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "Two events left",
+    "Retry a smaller batch",
+    "Select pending records",
+    "A second chance",
+    "All three processed"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "You’ve got one summary and two gaps. Can Zonzo finish just the missing ones?",
+      "source": "local-58e66b6c80cc803548.wav",
+      "start": 1.6,
+      "end": 6.8
+    },
+    {
+      "part": 1,
+      "text": "Open the library in Chrome and check the count on Summarize. This sample has three visible events and two still need summaries. If you only want to retry one, narrow the results first.",
+      "source": "local-4717fc0061c0134173.wav",
+      "start": 7.42,
+      "end": 19.77
+    },
+    {
+      "part": 2,
+      "text": "The batch processor gets the matching events that still need work. It uses the original listing facts for each on-device prompt. A fresh model conversation keeps one event’s reply separate from the next.",
+      "source": "local-bc2e2f079ffca65c5f.wav",
+      "start": 20.39,
+      "end": 33.765
+    },
+    {
+      "part": 3,
+      "text": "The key check is at the bottom. Every time the feed updates, it takes the visible matches and excludes records already marked processed. Both untouched listings and earlier failures are eligible when you select Summarize again.",
+      "source": "local-59a43709c3bc8510e6.wav",
+      "start": 34.385,
+      "end": 49.06
+    },
+    {
+      "part": 4,
+      "text": "Within a run, Zonzo gives an incorrectly formatted answer one chance to be corrected. If that fails too, the original card stays readable. You can try again later, and the rest of the batch can continue.",
+      "source": "local-738563add40dfbd077.wav",
+      "start": 49.68,
+      "end": 63.105
+    },
+    {
+      "part": 5,
+      "text": "In this simulated run, both remaining replies passed validation. All three cards now show summaries, so the button disappears. If yours still shows a number, look for an unavailable badge on the remaining cards.",
+      "source": "local-260b1f7a3745519eb2.wav",
+      "start": 63.725,
+      "end": 78.125
+    }
+  ],
+  "duration": 78.465,
+  "hash": "f69b8ea08f9161f6933d2e4c014e1d610e2e6092634fafd7d4a0a900094c864e"
+}

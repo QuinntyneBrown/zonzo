@@ -1,0 +1,158 @@
+:root {
+  color-scheme: light dark;
+  --night: #16151d;
+  --ember: #ff5a36;
+  --paper: #f5f2ec;
+  --page: var(--paper);
+  --ink: var(--night);
+  --muted: #625e69;
+  --line: #d7d2ca;
+  --field: #fff;
+  --hover: #e9e4db;
+  --accent: #a22c12;
+  --active: var(--ember);
+  --mono: "JetBrains Mono", monospace;
+  background: var(--page);
+  color: var(--ink);
+  font: 450 100%/1.45 Inter, system-ui, sans-serif;
+  scroll-padding: 1rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: var(--night);
+    --ink: var(--paper);
+    --muted: #c6c1cd;
+    --line: #403d47;
+    --field: #24232e;
+    --hover: #302e3a;
+    --accent: #ff967e;
+    --active: #a22c12;
+  }
+}
+* {box-sizing: border-box; min-width: 0}
+[hidden], .symbols, #browse {display: none !important}
+body {margin: 0 auto; max-width: 102rem; padding: 0 clamp(1rem, 3.8vw, 4rem) 3rem}
+h1, h2, p, ol {margin: 0; padding: 0}
+ol {list-style: none}
+img, picture, video {display: block}
+h1, h2, strong {font-weight: 720; line-height: 1.12; letter-spacing: -.045em}
+h1 {margin-right: auto; font-size: clamp(1.8rem, 3vw, 3rem); text-wrap: balance}
+h1::after {content: "."; color: var(--ember)}
+h2 {font-size: 1.25rem; letter-spacing: -.035em}
+article h2 {margin: 2.15rem 0 .85rem}
+a, button, input {color: inherit; font: inherit}
+a, button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .38rem;
+  min-height: 44px;
+  padding: 0;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  font-weight: 600;
+  font-size: .9rem;
+  transition: background-color .18s, color .18s, transform .18s;
+}
+a:hover, #reset {color: var(--accent); text-decoration: underline; text-underline-offset: .25em}
+:focus-visible {outline: 3px solid var(--accent); outline-offset: 3px}
+svg {width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none}
+a svg {width: 1em; height: 1em; stroke-width: 2.2}
+.circle {width: 44px; flex: none; border: 1px solid var(--line); border-radius: 50%}
+.circle:enabled:hover {color: var(--night); background: var(--ember); border-color: var(--ember)}
+.circle:disabled {cursor: default; color: var(--muted); opacity: .45}
+header, .heading, .toolbar, nav {display: flex; align-items: center; gap: .65rem}
+header {height: 6rem; gap: 1.2rem}
+header picture {width: 10.5rem}
+header img {width: 100%}
+header strong {border-left: 1px solid var(--line); padding-left: 1.2rem; font-size: 1.2rem; line-height: 1.6}
+main {display: grid; grid-template-columns: minmax(0, 1fr) clamp(20rem, 26vw, 26rem); gap: clamp(1.6rem, 3.2vw, 3.8rem)}
+#screen {position: relative; border-radius: 1rem; background: var(--night); box-shadow: 0 10px 30px #16151d14, 0 0 0 1px #887e9926}
+video {width: 100%; aspect-ratio: 16 / 9; border-radius: inherit; object-fit: contain}
+#play {position: absolute; inset: 0; width: 100%; border-radius: inherit}
+#play svg {
+  position: absolute;
+  left: 54%;
+  translate: -50% 0;
+  width: min(8.5%, 4.75rem);
+  height: auto;
+  aspect-ratio: 1;
+  padding: min(2.4%, 1.35rem);
+  border-radius: 50%;
+  background: var(--ember);
+  color: var(--night);
+  fill: currentColor;
+  box-shadow: 0 0 0 5px #ff5a3624, 0 8px 32px #0003;
+  transition: transform .18s;
+}
+#play:hover svg {transform: scale(1.06)}
+#error {margin-top: .75rem; color: var(--accent)}
+.toolbar {justify-content: space-between; margin: 1rem 0 .38rem; flex-wrap: wrap; row-gap: 0}
+.eyebrow, #total, #position, .time, .index {font: 500 .8125rem/1.3 var(--mono); color: var(--muted)}
+.eyebrow {display: flex; align-items: center; gap: .6rem; color: var(--accent); font-weight: 650; letter-spacing: .08em; text-transform: uppercase}
+.eyebrow::before {content: ""; width: 1.8rem; height: 3px; background: var(--ember)}
+#runtime {color: var(--muted); letter-spacing: 0; font-weight: 500}
+nav {gap: 1.4rem}
+#chapters {display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.75rem}
+#chapters li {border-top: 1px solid var(--line)}
+#chapters button {width: 100%; padding: .6rem .25rem; justify-content: flex-start; text-align: left; gap: .9rem; font-weight: 500}
+#chapters .time {width: 4ch; flex: none}
+#chapters button:hover, #chapters [aria-current], #chapters [aria-current] .time {color: var(--accent)}
+#chapters [aria-current] {font-weight: 700}
+#stills {display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem}
+#stills button {display: grid; text-align: left; gap: .7rem; justify-content: stretch}
+#stills img {width: 100%; aspect-ratio: 16 / 10; background: var(--hover); border: 1px solid var(--line); border-radius: .6rem; object-fit: contain}
+#stills button:hover {transform: translateY(-3px); color: var(--accent)}
+aside {align-self: start; position: sticky; top: 1.5rem; display: flex; flex-direction: column; max-height: max(24rem, calc(100dvh - 7.5rem))}
+aside .heading {margin: .25rem 0 1rem; justify-content: space-between}
+aside h2 {font-size: 1.55rem}
+label {position: relative; display: block; margin-bottom: .95rem}
+label svg {position: absolute; top: 50%; left: .9rem; transform: translateY(-50%); color: var(--muted)}
+input {width: 100%; min-height: 46px; padding: .6rem .85rem .6rem 2.75rem; border: 1px solid var(--line); border-radius: .72rem; background: var(--field)}
+input::placeholder {color: var(--muted)}
+#list {min-height: 0; overflow: auto; scrollbar-color: var(--line) transparent; scrollbar-width: thin; padding: 0 .5rem 0 0}
+#list a {width: 100%; display: grid; grid-template-columns: 2.5ch 1fr auto; gap: .85rem; min-height: 3.75rem; padding: .7rem .9rem; letter-spacing: -.018em; line-height: 1.35}
+#list a:focus-visible, #chapters button:focus-visible {outline-offset: -3px}
+#list li + li {border-top: 1px solid var(--line)}
+#list a:hover {background: var(--hover); color: var(--ink); text-decoration: none; border-radius: .65rem}
+#list [aria-current], #list [aria-current]:hover {color: var(--page); background: var(--ink); border-radius: .65rem}
+#list [aria-current] .index {color: var(--active); font-weight: 750}
+#list [aria-current] .time {color: inherit}
+#list li:has([aria-current]), #list li:has([aria-current]) + li {border-color: transparent}
+dialog {padding: 0; width: min(96vw, 110rem); max-width: none; background: var(--page); color: var(--ink); border: none; border-radius: 1rem}
+dialog::backdrop {background: #08070cdb}
+body:has(dialog[open]) {overflow: hidden}
+dialog .heading {padding: .65rem 1rem}
+dialog a {margin-left: auto; margin-right: .6rem; white-space: nowrap}
+#shot {width: 100%; height: min(68dvh, max(43dvh, 68vw)); object-fit: contain; background: var(--hover)}
+.pager {justify-content: center; gap: 1.5rem}
+@media (max-width: 64rem) {
+  main {grid-template-columns: minmax(0, 1fr); row-gap: 3rem}
+  header {height: 5rem}
+  #browse {display: flex !important; margin-left: auto}
+  aside {position: static; max-height: none}
+  #list {padding: 0; overflow: visible}
+}
+@media (max-width: 37rem) {
+  header {height: 4.4rem}
+  header picture {width: 8.2rem}
+  header strong {display: none}
+  .toolbar {margin-top: .55rem}
+  .eyebrow {font-size: .72rem}
+  .eyebrow::before {display: none}
+  nav {gap: .72rem}
+  nav a {font-size: .8rem; gap: .2rem}
+  h1 {font-size: clamp(1.32rem, 5.7vw, 1.8rem)}
+  #chapters {grid-template-columns: 1fr}
+  #stills {grid-template-columns: repeat(2, 1fr)}
+  .heading {gap: .4rem}
+  dialog h2 {font-size: 1rem}
+}
+@media (max-width: 23rem) {
+  #runtime {display: none}
+}
+@media (prefers-reduced-motion: reduce) {
+  * {transition: none !important}
+}

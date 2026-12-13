@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Structure and summarize events
+
+Container_Boundary(aiModule, "In-Browser AI Module") {
+  Component(batch, "EventAiBatchProcessor", "TypeScript orchestrator", "Manages session lifecycle, progress, and cancellation")
+  Component(builder, "EventPromptBuilder", "TypeScript builder", "Caps field lengths, isolates untrusted text, attaches JSON schema")
+  Component(validator, "ProcessedEventValidator", "TypeScript validator", "Validates schema, taxonomy, summary length, and plain-text safety")
+}
+Container_Boundary(storage, "Local Event Store") {
+  ComponentDb(repo, "EventStorageRepository", "chrome.storage.local", "Persists processed and ai_failed events")
+}
+
+Rel(batch, builder, "Builds bounded prompt and responseConstraint via")
+Rel(batch, validator, "Validates model output using")
+Rel(batch, repo, "Persists each event outcome to")
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Enforce extension security and privacy
+
+Container_Boundary(ui, "Extension UI") {
+  Component(renderGuard, "SafeRenderGuard", "TypeScript helper", "Binds untrusted text strictly via plain-text rendering")
+  Component(linkVal, "ExternalLinkValidator", "TypeScript helper", "Allows only http/https links with rel=noopener noreferrer")
+}
+Container_Boundary(manifest, "Manifest & Verification") {
+  Component(manifestJson, "ExtensionManifest", "manifest.json", "MV3 permissions and strict CSP without unsafe-eval")
+  Component(auditor, "ManifestSecurityAuditor", "Build check", "Verifies MV3 compliance and rejects wildcard permissions")
+}
+
+Rel(auditor, manifestJson, "Audits permissions and CSP in")
+Rel(renderGuard, linkVal, "Validates event URLs before rendering anchor elements via")
+@enduml

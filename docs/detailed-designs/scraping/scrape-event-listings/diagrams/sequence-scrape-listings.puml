@@ -1,0 +1,54 @@
+@startuml
+title UML sequence behaviour — Scrape event listings
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Chrome user" as user
+box "Frontend — Extension UI" #E0F2FE
+  participant "ScrapeTriggerBar" as ui
+end box
+box "Extension — Background Service Worker" #D1FADF
+  participant "ScrapeCoordinator" as coord
+  participant "AdapterRegistry" as registry
+end box
+box "Extension — Content Script" #ECFDF3
+  participant "BlogToEventAdapter" as adapter
+end box
+box "Browser — Chrome Platform" #FFF4E5
+  participant "chrome.scripting & Active Tab DOM" as chrome
+end box
+
+user -> ui : Click Scrape Events
+ui -> coord : Request scrapeActiveTab(tabId, url)
+coord -> registry : Resolve adapter for active tab URL (L2-SCRAPE-001)
+alt Unsupported host or restricted scheme (chrome://, file://)
+  registry --> coord : null
+  coord --> ui : UnsupportedSiteError with supported domains
+  ui --> user : Display unsupported-site notice
+else Supported blogTO events URL
+  registry --> coord : BlogToEventAdapter
+  coord -> chrome : executeScript(tabId, BlogToEventAdapter)
+  chrome -> adapter : extractListings(document, maxItems=100)
+  adapter -> adapter : Deduplicate URLs and cap at 100 items in <= 500 ms (L2-SCRAPE-002, L2-NFR-002)
+  alt Zero event cards matched
+    adapter --> chrome : ScrapeResult(records=[], warnings=["NO_CARDS_FOUND"])
+  else Event cards extracted
+    adapter --> chrome : ScrapeResult(records, skippedCount, truncated, durationMs)
+  end
+  chrome --> coord : ScrapeResult
+  coord --> ui : ScrapeResult
+  ui --> user : Display extracted event count and warnings
+end
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Scrape event listings
+
+Container_Boundary(worker, "Background Service Worker") {
+  Component(coord, "ScrapeCoordinator", "TypeScript service", "Validates active tab and manages scrape lifecycle")
+  Component(registry, "AdapterRegistry", "TypeScript registry", "Matches host URL patterns to site adapters")
+}
+Container_Boundary(content, "Scraper Content Script") {
+  Component(adapter, "BlogToEventAdapter", "SiteScraperAdapter", "Extracts and deduplicates up to 100 event cards")
+  Component(resultBuilder, "ScrapeResultBuilder", "TypeScript helper", "Builds bounded ScrapeResult with warnings and metrics")
+}
+
+Rel(coord, registry, "Resolves adapter for active tab URL")
+Rel(coord, adapter, "Injects and runs", "chrome.scripting.executeScript")
+Rel(adapter, resultBuilder, "Passes extracted records and skip counts to")
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Scrape event listings
+
+Person(user, "Chrome user", "Initiates a scrape from the extension")
+System_Boundary(zonzo, "zonzo Chrome Extension") {
+  Container(ui, "Extension UI", "HTML / TypeScript", "Side panel and popup interface")
+  Container(worker, "Background Service Worker", "TypeScript / MV3", "Validates tab URLs and coordinates scrape runs")
+  Container(content, "Scraper Content Script", "TypeScript", "Extracts raw event cards from the active tab DOM")
+}
+System_Ext(tabDom, "Active Tab DOM", "Rendered local event listing page")
+
+Rel(user, ui, "Clicks Scrape button in")
+Rel(ui, worker, "Sends scrape command", "chrome.runtime messaging")
+Rel(worker, content, "Injects and invokes", "chrome.scripting.executeScript")
+Rel(content, tabDom, "Queries listing elements in", "DOM API")
+@enduml

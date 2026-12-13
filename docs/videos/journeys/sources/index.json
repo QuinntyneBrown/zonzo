@@ -1,0 +1,437 @@
+{
+  "10": {
+    "codePath": "src/card.ts",
+    "firstLine": 61,
+    "lastLine": 67,
+    "marked": [
+      61,
+      62
+    ],
+    "designPath": "docs/detailed-designs/ai-processing/check-prompt-api-availability/README.md",
+    "designLine": 26,
+    "diagramPath": "docs/detailed-designs/ai-processing/check-prompt-api-availability/diagrams/sequence-check-availability.png",
+    "region": [
+      12,
+      767,
+      534,
+      144
+    ]
+  },
+  "11": {
+    "codePath": "src/main.ts",
+    "firstLine": 40,
+    "lastLine": 50,
+    "marked": [
+      42,
+      49
+    ],
+    "designPath": "docs/detailed-designs/event-discovery/browse-and-filter-events/README.md",
+    "designLine": 26,
+    "diagramPath": "docs/detailed-designs/event-discovery/browse-and-filter-events/diagrams/c4-context.png",
+    "region": [
+      24,
+      37,
+      268,
+      365
+    ]
+  },
+  "12": {
+    "codePath": "src/exporter.ts",
+    "firstLine": 17,
+    "lastLine": 31,
+    "marked": [
+      19,
+      27
+    ],
+    "designPath": "docs/detailed-designs/event-discovery/save-and-manage-events/README.md",
+    "designLine": 16,
+    "diagramPath": "docs/detailed-designs/event-discovery/save-and-manage-events/diagrams/class-structure.png",
+    "region": [
+      0,
+      57,
+      413,
+      117
+    ]
+  },
+  "13": {
+    "codePath": "src/feed.ts",
+    "firstLine": 109,
+    "lastLine": 115,
+    "marked": [
+      111,
+      112
+    ],
+    "designPath": "docs/detailed-designs/event-discovery/browse-and-filter-events/README.md",
+    "designLine": 28,
+    "diagramPath": "docs/detailed-designs/event-discovery/browse-and-filter-events/diagrams/c4-component.png",
+    "region": [
+      456,
+      295,
+      457,
+      137
+    ]
+  },
+  "14": {
+    "codePath": "src/ai.ts",
+    "firstLine": 40,
+    "lastLine": 51,
+    "marked": [
+      43
+    ],
+    "designPath": "docs/detailed-designs/ai-processing/check-prompt-api-availability/README.md",
+    "designLine": 25,
+    "diagramPath": "docs/detailed-designs/ai-processing/check-prompt-api-availability/diagrams/class-structure.png",
+    "region": [
+      0,
+      211,
+      241,
+      296
+    ]
+  },
+  "15": {
+    "codePath": "src/ai.ts",
+    "firstLine": 65,
+    "lastLine": 76,
+    "marked": [
+      66,
+      67,
+      75
+    ],
+    "designPath": "docs/detailed-designs/ai-processing/structure-and-summarize-events/README.md",
+    "designLine": 14,
+    "diagramPath": "docs/detailed-designs/ai-processing/structure-and-summarize-events/diagrams/sequence-structure-events.png",
+    "region": [
+      4,
+      246,
+      328,
+      84
+    ]
+  },
+  "16": {
+    "codePath": "src/processing.ts",
+    "firstLine": 83,
+    "lastLine": 88,
+    "marked": [
+      86
+    ],
+    "designPath": "docs/detailed-designs/ai-processing/structure-and-summarize-events/README.md",
+    "designLine": 16,
+    "diagramPath": "docs/detailed-designs/ai-processing/structure-and-summarize-events/diagrams/class-structure.png",
+    "region": [
+      164,
+      541,
+      155,
+      116
+    ]
+  },
+  "17": {
+    "codePath": "src/feed.ts",
+    "firstLine": 58,
+    "lastLine": 70,
+    "marked": [
+      67,
+      69
+    ],
+    "designPath": "docs/detailed-designs/event-discovery/browse-and-filter-events/README.md",
+    "designLine": 13,
+    "diagramPath": "docs/detailed-designs/event-discovery/browse-and-filter-events/diagrams/class-structure.png",
+    "region": [
+      363,
+      38,
+      349,
+      158
+    ]
+  },
+  "18": {
+    "codePath": "src/scan.ts",
+    "firstLine": 28,
+    "lastLine": 37,
+    "marked": [
+      30,
+      31
+    ],
+    "designPath": "docs/detailed-designs/scraping/scrape-event-listings/README.md",
+    "designLine": 28,
+    "diagramPath": "docs/detailed-designs/scraping/scrape-event-listings/diagrams/c4-component.png",
+    "region": [
+      2,
+      38,
+      264,
+      432
+    ]
+  },
+  "19": {
+    "codePath": "src/scan.ts",
+    "firstLine": 10,
+    "lastLine": 17,
+    "marked": [
+      12,
+      13
+    ],
+    "designPath": "docs/detailed-designs/scraping/scrape-event-listings/README.md",
+    "designLine": 18,
+    "diagramPath": "docs/detailed-designs/scraping/scrape-event-listings/diagrams/class-structure.png",
+    "region": [
+      828,
+      210,
+      212,
+      345
+    ]
+  },
+  "20": {
+    "codePath": "src/scan.ts",
+    "firstLine": 51,
+    "lastLine": 61,
+    "marked": [
+      57,
+      58,
+      59
+    ],
+    "designPath": "docs/detailed-designs/scraping/scrape-event-listings/README.md",
+    "designLine": 14,
+    "diagramPath": "docs/detailed-designs/scraping/scrape-event-listings/diagrams/class-structure.png",
+    "region": [
+      554,
+      37,
+      467,
+      109
+    ]
+  },
+  "21": {
+    "codePath": "src/storage.ts",
+    "firstLine": 93,
+    "lastLine": 99,
+    "marked": [
+      96,
+      97
+    ],
+    "designPath": "docs/detailed-designs/event-discovery/save-and-manage-events/README.md",
+    "designLine": 55,
+    "diagramPath": "docs/detailed-designs/event-discovery/save-and-manage-events/diagrams/class-structure.png",
+    "region": [
+      566,
+      257,
+      176,
+      144
+    ]
+  },
+  "22": {
+    "codePath": "src/actions.ts",
+    "firstLine": 80,
+    "lastLine": 83,
+    "marked": [
+      81,
+      82
+    ],
+    "designPath": "docs/detailed-designs/event-discovery/save-and-manage-events/README.md",
+    "designLine": 14,
+    "diagramPath": "docs/detailed-designs/event-discovery/save-and-manage-events/diagrams/class-structure.png",
+    "region": [
+      430,
+      38,
+      443,
+      158
+    ]
+  },
+  "23": {
+    "codePath": "src/storage.ts",
+    "firstLine": 77,
+    "lastLine": 87,
+    "marked": [
+      85,
+      86
+    ],
+    "designPath": "docs/detailed-designs/event-discovery/save-and-manage-events/README.md",
+    "designLine": 25,
+    "diagramPath": "docs/detailed-designs/event-discovery/save-and-manage-events/diagrams/c4-component.png",
+    "region": [
+      12,
+      349,
+      228,
+      142
+    ]
+  },
+  "24": {
+    "codePath": "src/actions.ts",
+    "firstLine": 56,
+    "lastLine": 61,
+    "marked": [
+      58,
+      59
+    ],
+    "designPath": "docs/detailed-designs/event-discovery/save-and-manage-events/README.md",
+    "designLine": 13,
+    "diagramPath": "docs/detailed-designs/event-discovery/save-and-manage-events/diagrams/c4-component.png",
+    "region": [
+      126,
+      39,
+      260,
+      180
+    ]
+  },
+  "01": {
+    "codePath": "src/worker.ts",
+    "firstLine": 21,
+    "lastLine": 25,
+    "marked": [
+      22,
+      23
+    ],
+    "designPath": "docs/detailed-designs/scraping/scrape-event-listings/README.md",
+    "designLine": 42,
+    "diagramPath": "docs/detailed-designs/scraping/scrape-event-listings/diagrams/c4-container.png",
+    "region": [
+      0,
+      290,
+      274,
+      359
+    ]
+  },
+  "02": {
+    "codePath": "src/query.ts",
+    "firstLine": 83,
+    "lastLine": 95,
+    "marked": [
+      85,
+      86,
+      87
+    ],
+    "designPath": "docs/detailed-designs/event-discovery/browse-and-filter-events/README.md",
+    "designLine": 53,
+    "diagramPath": "docs/detailed-designs/event-discovery/browse-and-filter-events/diagrams/class-structure.png",
+    "region": [
+      0,
+      255,
+      257,
+      332
+    ]
+  },
+  "03": {
+    "codePath": "src/ai-prompt.ts",
+    "firstLine": 13,
+    "lastLine": 19,
+    "marked": [
+      14,
+      15,
+      17
+    ],
+    "designPath": "docs/detailed-designs/ai-processing/structure-and-summarize-events/README.md",
+    "designLine": 40,
+    "diagramPath": "docs/detailed-designs/ai-processing/structure-and-summarize-events/diagrams/c4-container.png",
+    "region": [
+      0,
+      508,
+      454,
+      399
+    ]
+  },
+  "04": {
+    "codePath": "src/storage.ts",
+    "firstLine": 62,
+    "lastLine": 71,
+    "marked": [
+      66,
+      67
+    ],
+    "designPath": "docs/detailed-designs/event-discovery/save-and-manage-events/README.md",
+    "designLine": 15,
+    "diagramPath": "docs/detailed-designs/event-discovery/save-and-manage-events/diagrams/class-structure.png",
+    "region": [
+      334,
+      259,
+      176,
+      172
+    ]
+  },
+  "05": {
+    "codePath": "src/query.ts",
+    "firstLine": 96,
+    "lastLine": 101,
+    "marked": [
+      98,
+      99,
+      100
+    ],
+    "designPath": "docs/detailed-designs/event-discovery/browse-and-filter-events/README.md",
+    "designLine": 16,
+    "diagramPath": "docs/detailed-designs/event-discovery/browse-and-filter-events/diagrams/c4-component.png",
+    "region": [
+      237,
+      291,
+      444,
+      143
+    ]
+  },
+  "06": {
+    "codePath": "src/card.ts",
+    "firstLine": 5,
+    "lastLine": 15,
+    "marked": [
+      9,
+      10
+    ],
+    "designPath": "docs/detailed-designs/platform/enforce-extension-security-and-privacy/README.md",
+    "designLine": 15,
+    "diagramPath": "docs/detailed-designs/platform/enforce-extension-security-and-privacy/diagrams/c4-component.png",
+    "region": [
+      2,
+      40,
+      270,
+      410
+    ]
+  },
+  "07": {
+    "codePath": "src/scraping.ts",
+    "firstLine": 118,
+    "lastLine": 127,
+    "marked": [
+      126,
+      127
+    ],
+    "designPath": "docs/detailed-designs/scraping/extract-event-details/README.md",
+    "designLine": 13,
+    "diagramPath": "docs/detailed-designs/scraping/extract-event-details/diagrams/class-structure.png",
+    "region": [
+      203,
+      364,
+      231,
+      207
+    ]
+  },
+  "08": {
+    "codePath": "src/storage.ts",
+    "firstLine": 42,
+    "lastLine": 50,
+    "marked": [
+      44,
+      45
+    ],
+    "designPath": "docs/detailed-designs/event-discovery/save-and-manage-events/README.md",
+    "designLine": 24,
+    "diagramPath": "docs/detailed-designs/event-discovery/save-and-manage-events/diagrams/sequence-save-manage.png",
+    "region": [
+      824,
+      154,
+      628,
+      134
+    ]
+  },
+  "09": {
+    "codePath": "src/storage.ts",
+    "firstLine": 22,
+    "lastLine": 29,
+    "marked": [
+      23,
+      26
+    ],
+    "designPath": "docs/detailed-designs/event-discovery/save-and-manage-events/README.md",
+    "designLine": 37,
+    "diagramPath": "docs/detailed-designs/event-discovery/save-and-manage-events/diagrams/c4-component.png",
+    "region": [
+      5,
+      502,
+      268,
+      258
+    ]
+  }
+}

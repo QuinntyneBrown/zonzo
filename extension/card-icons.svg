@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 24" fill="none" stroke="black" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+  <view id="calendar" viewBox="0 0 24 24"/>
+  <rect x="3" y="5" width="18" height="16" rx="2"/>
+  <path d="M7 3v4m10-4v4M3 10h18"/>
+  <view id="pin" viewBox="24 0 24 24"/>
+  <g transform="translate(24)">
+    <path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/>
+    <circle cx="12" cy="10" r="2.5"/>
+  </g>
+  <view id="save" viewBox="48 0 24 24"/>
+  <path transform="translate(48)" d="M6 21V4q0-1 1-1h10q1 0 1 1v17l-6-4z"/>
+  <view id="saved" viewBox="72 0 24 24"/>
+  <path transform="translate(72)" fill="black" d="M6 21V4q0-1 1-1h10q1 0 1 1v17l-6-4z"/>
+  <view id="delete" viewBox="96 0 24 24"/>
+  <path transform="translate(96)" d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>
+</svg>

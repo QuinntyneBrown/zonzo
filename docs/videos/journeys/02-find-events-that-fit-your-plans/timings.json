@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "Four filters for Saturday",
+    "Inside the event feed",
+    "Every filter must pass",
+    "A free show nearby",
+    "One match in Kensington"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "You’ve got Saturday free. Can you find live music in Kensington without paying a cover charge?",
+      "source": "local-98bce7e0157e0684ad.wav",
+      "start": 1.6,
+      "end": 7.875
+    },
+    {
+      "part": 1,
+      "text": "Open Zonzo and start with the three sample events. Choose This Weekend for the date, Music for the category, Kensington for the neighborhood, and Free for the cost. In a narrow view, open Filters first.",
+      "source": "local-c180e27a6e472545d4.wav",
+      "start": 8.495,
+      "end": 21.495
+    },
+    {
+      "part": 2,
+      "text": "The feed reads the library from Chrome’s local storage. Each change goes to the query engine in this view. Watch the count as you make a selection. The other cards are still in your library.",
+      "source": "local-ead1bfb03be37dd125.wav",
+      "start": 22.115,
+      "end": 34.64
+    },
+    {
+      "part": 3,
+      "text": "Read these checks in order. A different category rules a card out. So does the wrong neighborhood. If the price is unknown, it won’t pass the Free test. All four conditions have to hold at once.",
+      "source": "local-20ad09c319add04dbb.wav",
+      "start": 35.26,
+      "end": 47.885
+    },
+    {
+      "part": 4,
+      "text": "Zonzo uses Toronto time for weekend dates. The page supplies the neighborhood. Chrome’s on-device model can assign Music and identify free admission. A clear price like zero dollars can also pass the cost check without AI.",
+      "source": "local-97e1532696867b4771.wav",
+      "start": 48.505,
+      "end": 64.805
+    },
+    {
+      "part": 5,
+      "text": "Jazz Night makes the cut. Our sample market is free too, but it fails the Music test. Try removing one filter at a time to see which outings each choice brings back.",
+      "source": "local-99b7db26ca71845cc8.wav",
+      "start": 65.425,
+      "end": 76.525
+    }
+  ],
+  "duration": 76.865,
+  "hash": "56747a0ed590a1540b4110867e39a1195ef708878173d4d22746c147e58edbe1"
+}

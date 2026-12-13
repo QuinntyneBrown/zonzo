@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="800" height="840" viewBox="0 0 800 840" role="img" aria-labelledby="scene">
+  <title id="scene">A Toronto streetcar rolls past the CN Tower on a sunny afternoon</title>
+  <defs>
+    <pattern id="halftone" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#ff5a36"/>
+      <circle cx="5.5" cy="5.5" r="1.5" fill="#ff5a36"/>
+    </pattern>
+    <pattern id="offices" width="16" height="17" patternUnits="userSpaceOnUse">
+      <path d="M1 2h8v11H1z" fill="#ddd7cc"/>
+    </pattern>
+    <pattern id="balconies" width="82" height="15" patternUnits="userSpaceOnUse">
+      <path fill="#6b6873" d="M0 0h82v8H0z"/>
+      <path stroke="#f5f2ec" stroke-width="3" d="M0 12h82"/>
+    </pattern>
+    <pattern id="blinds" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path stroke="#ddd7cc" stroke-width="3" d="M2 0v10"/>
+    </pattern>
+    <path id="bird" d="M0 0Q14 -3 24 8Q29 -4 48 -6Q31 1 25 16Q13 4 0 0" fill="#16151d"/>
+    <path id="note" d="M17 0v33C5 31 -3 38 -3 45C-3 56 23 55 23 40V14C29 20 35 18 35 29C45 9 24 11 23 0Z"/>
+    <g id="tree">
+      <path fill="#6b6873" d="M-6 10Q-54 13 -49 -21Q-67 -41 -43 -57Q-47 -88 -20 -84Q1 -118 23 -85Q52 -85 47 -56Q74 -28 50 -21Q48 16 8 11Z"/>
+      <path fill="#a59fa8" d="M-46 -20Q-67 -41 -43 -57Q-47 -88 -20 -84Q1 -118 23 -85Q9 -85 7 -68Q-13 -61 -9 -42Q-30 -47 -46 -20"/>
+      <path d="M0 80v-134M0 21l26 -42M0 -4l-23 -27M0 -25l11 -17" fill="none" stroke="#16151d" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="leaves">
+      <path d="M0 0Q-12 -24 -9 -48Q5 -39 0 0M0 0Q5 -33 31 -48Q33 -18 0 0M0 0Q-26 -5 -40 -28Q-15 -28 0 0"/>
+    </g>
+  </defs>
+
+  <!-- Sun, clouds and a few bars of music above the skyline. -->
+  <path fill="#ddd7cc" d="M0 0h800v840H0z"/>
+  <circle cx="313" cy="237" r="163" fill="#ff9c82"/>
+  <path fill="url(#halftone)" opacity=".68" d="M174 322A163 163 0 0 0 462 171Q473 343 255 334Z"/>
+  <g fill="#f5f2ec">
+    <path d="M-10 138H27Q35 105 61 109A50 50 0 0 1 159 120Q196 117 204 142H246Q256 142 256 151H-10Z"/>
+    <path d="M793 212H663Q657 185 619 192A52 52 0 0 0 525 176Q495 169 479 201H418Q406 201 406 212Z"/>
+    <path d="M76 223H214Q223 223 223 231H77ZM369 236H510Q516 228 530 228H597V236Z"/>
+  </g>
+  <g fill="#16151d">
+    <use xlink:href="#bird" transform="translate(137 79) rotate(13) scale(.8)"/>
+    <use xlink:href="#bird" transform="translate(179 55) rotate(-4) scale(.54)"/>
+    <use xlink:href="#bird" transform="translate(199 99) rotate(8) scale(.5)"/>
+    <path d="M435 92l78 -26v63c0 17 -36 21 -36 7c0 -10 16 -18 27 -16V86l-60 20v47c0 17 -36 21 -36 7c0 -10 16 -18 27 -16Z"/>
+    <use xlink:href="#note" transform="translate(549 97) rotate(18) scale(.85)"/>
+  </g>
+  <use xlink:href="#note" fill="#ff5a36" transform="translate(596 30) rotate(16) scale(1.22)"/>
+  <path d="M414 72l-9 -19M427 68l4 -18M405 83l-17 -6M639 104l14 8M644 90l20 -1" fill="none" stroke="#6b6873" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Layers of downtown towers. -->
+  <path fill="#a59fa8" d="M0 570V366h66V254h59v141h42v-71h22v-19h19v19h23v71h47v-30h87v-36h30v-26h22v26h18v-64h42v109h41v-26h38v-63h46v31h32v-70h72v324Z"/>
+  <path fill="#6b6873" d="M148 506V276l54 -21v233ZM357 505V379h32v-27h37v153ZM672 488V231h62v257Z"/>
+  <path fill="url(#blinds)" d="M150 280l47 -18v223h-47zM676 235h58v229h-58z"/>
+  <path fill="#f5f2ec" d="M90 475V211l58 -16v280Z"/>
+  <path fill="#ff9c82" d="M148 195l19 15v263h-19Z"/>
+  <path fill="#6b6873" d="M91 220l52 -15v265H91Z"/>
+  <path fill="url(#offices)" d="M91 220l52 -15v265H91Z"/>
+  <path fill="#f5f2ec" d="M177 349h51v156h-51Z"/>
+  <path fill="url(#balconies)" d="M177 349h51v156h-51Z"/>
+  <path fill="#16151d" d="M229 304l35 -8v202h-35ZM516 480V263l49 -18v235Z"/>
+  <path fill="url(#offices)" d="M230 307l31 -7v145h-31ZM517 269l45 -17v188h-45Z"/>
+  <path fill="#f5f2ec" d="M435 478V299h9v-19h48v19h9v179Z"/>
+  <path fill="#16151d" d="M443 466V301h47v165Z"/>
+  <path fill="url(#blinds)" d="M443 470V301h47v169Z"/>
+  <path fill="#6b6873" d="M501 474V299l13 9v166Z"/>
+  <path fill="#ff9c82" d="M564 242l31 18v198h-31Z"/>
+  <path fill="#f5f2ec" d="M595 221l55 -12v256h-55Z"/>
+  <path fill="#6b6873" d="M650 209l17 7v250h-17Z"/>
+  <path fill="url(#balconies)" d="M595 225h55v237h-55Z"/>
+
+  <!-- CN Tower. -->
+  <path fill="#16151d" d="M309 28h4l3 61h-10Z"/>
+  <path fill="#ff5a36" d="M307 54h8v12h-8ZM306 74h10v11h-10Z"/>
+  <path fill="#f5f2ec" d="M306 88h10v47h-10Z"/>
+  <path fill="#16151d" d="M304 131h14l2 54h-18ZM302 88h18v8h-18Z"/>
+  <path fill="#f5f2ec" d="M309 133h4v46h-4Z"/>
+  <path fill="#16151d" d="M299 132v-7l5 -5h14l5 5v7Z"/>
+  <path fill="#f5f2ec" d="M301 126h20v3h-20Z"/>
+  <path fill="#f5f2ec" d="M298 213h26q1 143 28 294h-85q29 -151 31 -294Z"/>
+  <path fill="#6b6873" d="M317 214h7q1 143 28 293h-24Z"/>
+  <path fill="#16151d" d="M307 213h7l6 291h-22Z"/>
+  <path fill="#ff5a36" d="M305 381h10v21h-10Z"/>
+  <path fill="#16151d" d="M262 193l28 -13h42l28 13v14l-10 10l-26 12h-26l-26 -12l-10 -10Z"/>
+  <path fill="#f5f2ec" d="M262 193l28 -13h34l-17 13ZM262 204h98v5h-98Z"/>
+  <path fill="#ff5a36" d="M265 212h92l-7 6h-78Z"/>
+  <path stroke="#f5f2ec" stroke-width="3" d="M276 196v6m11 -6v6m11 -6v6m11 -6v6m11 -6v6m11 -6v6m11 -6v6"/>
+
+  <path fill="#f5f2ec" d="M310 509Q385 356 537 482L562 510Z"/>
+  <path fill="#ddd7cc" d="M405 435Q490 429 547 494L502 491Q457 440 405 435Z"/>
+  <path fill="none" stroke="#6b6873" stroke-width="5" d="M347 467Q429 396 531 476M357 470Q422 413 505 465"/>
+  <path fill="#16151d" d="M300 501H557V524H300Z"/>
+  <path fill="#ff9c82" d="M0 485h285v128H0zM492 452h308v147H492Z"/>
+  <path fill="#ff5a36" d="M479 454h236v16H479ZM0 468h201v29H0Z"/>
+  <path fill="#16151d" d="M504 478h34v80h-34zM550 478h62v80h-62zM627 478h36v80h-36z"/>
+  <use xlink:href="#tree" transform="translate(246 486) scale(.69)"/>
+  <use xlink:href="#tree" transform="translate(124 462) scale(1.49)"/>
+  <use xlink:href="#tree" transform="translate(59 445) scale(1.84)"/>
+  <use xlink:href="#tree" transform="translate(698 482) scale(1.24)"/>
+  <use xlink:href="#tree" transform="translate(759 453) scale(1.86)"/>
+
+  <!-- Recurring perspective along the tracks and the overhead line. -->
+  <path fill="#ffd6ca" d="M0 589h800v251H0Z"/>
+  <path fill="#f5f2ec" d="M0 571h800v23H0Z"/>
+  <path fill="#ff5a36" d="M0 754l772 -141L0 800Z"/>
+  <path fill="#16151d" d="M0 771l821 -174L0 788ZM0 839l840 -240L73 840Z"/>
+  <path fill="#f5f2ec" d="M0 787l528 -128L0 797ZM67 840l568 -176L103 840ZM360 840l452 -205v10L415 840Z"/>
+  <path fill="none" stroke="#16151d" stroke-width="3.5" d="M-10 212Q196 310 816 450M802 214Q591 280 -12 386M-10 277Q437 392 810 455"/>
+  <path stroke="#16151d" stroke-width="11" d="M61 231v368M748 236v363"/>
+  <path stroke="#16151d" stroke-width="6" fill="none" d="M55 274l53 -36h66M748 297l-28 -40h-26"/>
+  <path fill="#ff9c82" d="M146 245q20 -23 40 0v6h-40ZM677 263q15 -20 34 0v6h-34Z"/>
+  <path fill="#16151d" d="M60 229h-6l7 -19l8 19ZM741 230h15l-8 -20Z"/>
+  <path fill="none" stroke="#16151d" stroke-width="8" stroke-linejoin="round"
+        d="M420 501l79 -50l-82 -82M425 500l57 -47l-65 -84M388 362l67 14"/>
+
+  <!-- The streetcar. -->
+  <path fill="#16151d" d="M32 738l199 -64L687 610l59 9L234 759Z"/>
+  <path fill="#16151d" d="M156 481l24 -30l135 -2l339 70v15Z"/>
+  <path fill="#f5f2ec" d="M185 450l114 -6l355 75l-93 -10l-245 -47l-151 4Z"/>
+  <path fill="#ff5a36" d="M291 463l398 61q26 5 26 34v45q0 16 -21 23L311 726L238 576Z"/>
+  <path fill="#f5f2ec" d="M316 502l388 38l9 14v35l-394 54Z"/>
+  <path fill="#16151d" d="M309 519l405 29v42l-400 58Z"/>
+  <path fill="#ddd7cc" d="M335 534l45 2v75l-43 5ZM446 544l38 3v54l-38 4ZM529 551l24 1v42l-24 3ZM564 553l22 1v36l-22 2ZM620 556l18 1v29l-18 2ZM647 558l14 1v24l-14 2ZM684 561l12 1v19l-12 1Z"/>
+  <path fill="#f5f2ec" d="M340 536l28 1l-30 48ZM447 545l18 2l-18 34ZM530 552h10l-10 19ZM565 553h10l-10 17Z"/>
+  <path fill="#f5f2ec" d="M317 644l398 -56v8l-391 68Z"/>
+  <path fill="#16151d" d="M389 521l45 3v170l-45 11ZM492 531l29 3v139l-29 8ZM593 541l21 2v105l-21 6ZM666 548l14 1v82l-14 4Z"/>
+  <path fill="none" stroke="#a59fa8" stroke-width="4" d="M411 537v146M506 546v118M604 552v85M673 558v63"/>
+  <path fill="none" stroke="#f5f2ec" stroke-width="4" d="M401 544v55M422 545v53M501 554v37M514 554v36"/>
+  <path fill="#ff5a36" d="M110 525q2 -54 65 -58l102 -5q57 -3 66 49l6 70l-7 103q-1 48 -49 51l-127 4q-55 1 -58 -45L98 605Z"/>
+  <path fill="#16151d" d="M122 525q8 -38 53 -40l103 -5q42 -2 50 36l9 73q4 46 -45 53l-136 6q-48 2 -46 -44Z"/>
+  <path fill="#6b6873" d="M133 534l179 -6l8 72q2 19 -21 20l-147 6q-29 0 -27 -28Z"/>
+  <path fill="#ddd7cc" d="M133 534l121 -4l-68 94l-34 2q-29 0 -27 -28Z"/>
+  <path fill="#f5f2ec" d="M149 533l36 -1l-58 75l-2 -20ZM192 532h13l-65 91l-9 -6Z"/>
+  <path fill="#16151d" d="M211 525l9 -1l2 102l-9 3ZM260 618q0 -24 23 -24q25 0 25 22Z"/>
+  <circle cx="283" cy="578" r="14" fill="#16151d"/>
+  <path stroke="#ff9c82" stroke-width="10" stroke-dasharray="5 4" d="M169 510l107 -5"/>
+  <path fill="#f5f2ec" d="M103 633q18 29 58 27l139 -6q29 -1 46 -27l-2 34q-14 16 -45 17l-138 6q-40 2 -55 -15Z"/>
+  <path fill="#16151d" d="M139 711l160 -6l-6 22l-144 6Z"/>
+  <g fill="#ff9c82" stroke="#16151d" stroke-width="7">
+    <circle cx="144" cy="673" r="14"/>
+    <circle cx="302" cy="667" r="14"/>
+  </g>
+  <path d="M205 671l38 -2M188 616l-46 -22M258 616l43 -19" stroke="#16151d" fill="none" stroke-width="5" stroke-linecap="round"/>
+  <path fill="#16151d" d="M96 596q-17 1 -17 -14v-21q0 -12 14 -12h19v9H99Z"/>
+
+  <!-- Foliage frames the street. -->
+  <path fill="#16151d" d="M0 0h122Q130 44 90 48Q95 95 49 92Q60 134 0 145ZM800 0H682q-14 36 28 47q-30 38 31 57q-13 55 59 69Z"/>
+  <g fill="#6b6873">
+    <use xlink:href="#leaves" transform="translate(19 24) rotate(153) scale(1.8)"/>
+    <use xlink:href="#leaves" transform="translate(91 0) rotate(202) scale(1.4)"/>
+    <use xlink:href="#leaves" transform="translate(793 62) rotate(-96) scale(1.9)"/>
+    <use xlink:href="#leaves" transform="translate(766 0) rotate(-115) scale(1.6)"/>
+  </g>
+  <path fill="#16151d" d="M0 840V646Q80 668 58 731Q124 719 131 777Q213 772 224 840ZM800 840H457Q456 792 541 783Q555 713 645 721Q671 644 735 662Q730 626 800 608Z"/>
+  <g fill="#16151d">
+    <use xlink:href="#leaves" transform="translate(535 807) rotate(-23) scale(1.85)"/>
+    <use xlink:href="#leaves" transform="translate(630 762) rotate(-28) scale(1.88)"/>
+    <use xlink:href="#leaves" transform="translate(759 695) rotate(-9) scale(2.25)"/>
+    <use xlink:href="#leaves" transform="translate(77 785) rotate(7) scale(1.5)"/>
+    <use xlink:href="#leaves" transform="translate(160 826) rotate(17) scale(1.7)"/>
+  </g>
+  <g fill="#6b6873">
+    <use xlink:href="#leaves" transform="translate(78 881) rotate(-8) scale(2.85)"/>
+    <use xlink:href="#leaves" transform="translate(7 808) rotate(18) scale(2.16)"/>
+    <use xlink:href="#leaves" transform="translate(658 868) rotate(-16) scale(2.55)"/>
+    <use xlink:href="#leaves" transform="translate(738 817) rotate(-15) scale(3.3)"/>
+  </g>
+  <g fill="#ff9c82">
+    <circle cx="74" cy="762" r="10"/><circle cx="97" cy="777" r="7"/>
+    <circle cx="622" cy="757" r="13"/><circle cx="648" cy="774" r="9"/>
+    <circle cx="590" cy="779" r="7"/>
+  </g>
+</svg>

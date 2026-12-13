@@ -1,0 +1,59 @@
+@startuml
+title UML sequence behaviour — Save and manage events
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Chrome user" as user
+box "Frontend — Extension UI" #E0F2FE
+  participant "EventActionsToolbar" as ui
+end box
+box "Extension — Storage & Export Module" #ECFDF3
+  participant "EventStorageRepository" as repo
+  participant "EventExporter" as exporter
+end box
+box "Browser — Chrome Storage & Downloads" #FFF4E5
+  database "chrome.storage.local" as store
+  participant "Browser Blob Download" as dl
+end box
+
+group Deduplicated Upsert (L2-DISCOVERY-004)
+  repo -> store : Read existing StoredEvent map
+  store --> repo : Existing map by canonical sourceUrl
+  repo -> repo : Merge incoming events preserving isSaved & savedAt (L2-DISCOVERY-004)
+  repo -> store : Write merged map
+  alt QUOTA_BYTES exceeded
+    store --> repo : QuotaExceededError
+    repo --> ui : StorageQuotaError
+    ui --> user : Show storage-full banner with Prune past events action
+  else Write succeeded
+    store --> repo : Persisted
+    repo --> ui : Updated StoredEvent list
+  end
+end
+
+group Bookmark, Clear, and Local Export (L2-DISCOVERY-005)
+  user -> ui : Toggle bookmark or click Clear unsaved events
+  ui -> repo : toggleBookmark(sourceUrl) or clearUnsaved() (L2-DISCOVERY-005)
+  repo -> store : Persist updated map (retaining saved items on clearUnsaved)
+  store --> repo : Persisted
+  repo --> ui : Updated list
+  ui --> user : Reflect change immediately
+
+  user -> ui : Click Export JSON or Export CSV
+  ui -> exporter : serialize(events, format) with CSV formula neutralization (L2-DISCOVERY-005)
+  exporter -> dl : Trigger local Blob download (zero network requests)
+  dl --> user : Save file locally
+end
+@enduml

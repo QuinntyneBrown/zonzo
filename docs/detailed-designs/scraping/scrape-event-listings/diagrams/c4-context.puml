@@ -1,0 +1,13 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Scrape event listings
+
+Person(user, "Chrome user", "Discovers local events while browsing supported sites")
+System(zonzo, "zonzo", "Chrome Manifest V3 extension that scrapes local events and processes them locally")
+System_Ext(eventSite, "Local event website", "External event listing site such as blogTO rendered in a browser tab")
+
+Rel(user, eventSite, "Browses event listings on", "HTTPS")
+Rel(user, zonzo, "Triggers event scrape using")
+Rel(zonzo, eventSite, "Reads rendered listing DOM from", "Chrome Scripting API")
+@enduml

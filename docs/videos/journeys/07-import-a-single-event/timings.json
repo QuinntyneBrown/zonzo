@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "Open Spring Market",
+    "Reading a detail page",
+    "One source address",
+    "What the parser keeps",
+    "A single new card"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "Already found the market you want? You can bring just that event into Zonzo.",
+      "source": "local-4c90231a7c87499dd0.wav",
+      "start": 1.6,
+      "end": 6.525
+    },
+    {
+      "part": 1,
+      "text": "Open the Spring Market detail page on blogTO. Wait for the event information to appear, then use the Zonzo toolbar icon in Chrome. Select Scan events while that page is still active.",
+      "source": "local-1189f52fed05334700.wav",
+      "start": 7.145,
+      "end": 20.545
+    },
+    {
+      "part": 2,
+      "text": "The service worker checks the tab and asks Chrome to run the parser there. On a detail page the browser has already assembled the event information. The parser can read that page directly without opening any recommendations.",
+      "source": "local-d4f17fbc6fe8b85aab.wav",
+      "start": 21.165,
+      "end": 35.59
+    },
+    {
+      "part": 3,
+      "text": "Look for the detail markers here. A matching event body or title changes how Zonzo picks the source address. It uses the current page itself, so a link inside the description won’t become the event’s identity.",
+      "source": "local-cfc1654ad885e41d80.wav",
+      "start": 36.21,
+      "end": 50.285
+    },
+    {
+      "part": 4,
+      "text": "The parser looks for the event date, venue, description and price. A missing price can sometimes be recovered from a labeled admission line. Unclear details can stay empty. This step works without AI.",
+      "source": "local-2ca71eff45bf6af87c.wav",
+      "start": 50.905,
+      "end": 64.605
+    },
+    {
+      "part": 5,
+      "text": "Spring Market now has its own card. You can bookmark it immediately. To add a short description and tags with Chrome’s on-device model, keep the card visible and choose Summarize.",
+      "source": "local-669f178787eb2f6a05.wav",
+      "start": 65.225,
+      "end": 76.95
+    }
+  ],
+  "duration": 77.29,
+  "hash": "f13cec8469617975f522024d2cb00784f7d7db9cd23f2417099bbd0b18bd0a6e"
+}

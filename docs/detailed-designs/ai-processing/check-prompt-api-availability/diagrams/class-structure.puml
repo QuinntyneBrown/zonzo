@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure — Check Prompt API availability
+
+enum PromptApiStatus {
+  available
+  downloadable
+  downloading
+  unavailable
+}
+
+class PromptApiCapability {
+  +status: PromptApiStatus
+  +reasonCode: string | null
+  +downloadPercent: number | null
+}
+
+class PromptApiAvailabilityService {
+  -downloadController: ModelDownloadController
+  +checkAvailability(): Promise<PromptApiCapability>
+  +prepareModel(onProgress: (pct: number) => void): Promise<PromptApiCapability>
+}
+
+class ModelDownloadController {
+  -abortController: AbortController | null
+  +startDownload(onProgress: (pct: number) => void): Promise<void>
+  +cancel(): void
+}
+
+PromptApiAvailabilityService --> ModelDownloadController : delegates downloads to
+PromptApiAvailabilityService ..> PromptApiCapability : returns
+PromptApiCapability --> PromptApiStatus : has
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers — Enforce extension security and privacy
+
+Person(user, "Chrome user", "Views sanitized events and opens verified event links")
+System_Boundary(zonzo, "zonzo Chrome Extension (MV3)") {
+  Container(manifest, "Extension Manifest", "manifest.json / MV3", "Declares minimal permissions and strict extension_pages CSP")
+  Container(ui, "Extension UI", "HTML / TypeScript", "Escapes all untrusted text and validates external links")
+  Container(worker, "Background Service Worker", "TypeScript / MV3", "Operates with zero outbound network requests")
+}
+System_Ext(chromeRuntime, "Chrome Extension Runtime", "Enforces CSP and activeTab permission boundaries")
+
+Rel(user, ui, "Views events and clicks verified links in")
+Rel(chromeRuntime, manifest, "Reads and enforces permissions and CSP from")
+Rel(chromeRuntime, ui, "Applies strict CSP to")
+Rel(chromeRuntime, worker, "Restricts tab access via activeTab for")
+@enduml

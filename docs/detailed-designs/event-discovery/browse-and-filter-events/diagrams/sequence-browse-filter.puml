@@ -1,0 +1,48 @@
+@startuml
+title UML sequence behaviour — Browse and filter events
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Chrome user" as user
+box "Frontend — Extension UI" #E0F2FE
+  participant "EventFilterBar" as bar
+  participant "EventFeedView" as feed
+  participant "EventQueryEngine" as query
+  participant "LiveStatusAnnouncer" as a11y
+end box
+box "Browser — Chrome Storage" #FFF4E5
+  database "chrome.storage.local" as store
+end box
+
+user -> feed : Open extension popup, side panel, or full tab
+feed -> store : Read persisted events
+store --> feed : Up to 200 stored events
+feed -> feed : Render responsive single- or multi-column layout in <= 200 ms (L2-DISCOVERY-001, L2-NFR-002)
+feed --> user : Display event feed
+
+user -> bar : Type search query or select category / date / cost facet
+bar -> feed : Emit updated EventFilterState
+feed -> query : filter(events, filterState, now) within 100 ms (L2-DISCOVERY-002)
+query --> feed : Filtered events + match count
+alt Zero matching events
+  feed -> feed : Render empty state with Reset filters control (L2-DISCOVERY-002)
+  feed -> a11y : Announce "0 events match active filters" (L2-DISCOVERY-003)
+  feed --> user : Show empty state
+else One or more matching events
+  feed -> feed : Render matching EventCardComponent list
+  feed -> a11y : Announce match count via aria-live="polite" (L2-DISCOVERY-003)
+  feed --> user : Display filtered events
+end
+@enduml

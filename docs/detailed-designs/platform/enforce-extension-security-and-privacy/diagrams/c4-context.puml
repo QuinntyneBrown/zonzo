@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Enforce extension security and privacy
+
+Person(user, "Chrome user", "Uses zonzo locally with zero third-party data exfiltration")
+System(zonzo, "zonzo", "Chrome Manifest V3 extension operating strictly within local browser boundaries")
+System_Ext(chromeRuntime, "Chrome Browser Security Sandbox", "Enforces MV3 permissions, CSP, and origin isolation")
+
+Rel(user, zonzo, "Interacts with local UI in")
+Rel(chromeRuntime, zonzo, "Enforces MV3 permissions and CSP on")
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components — Extract event details
+
+Container_Boundary(content, "Scraper Content Script") {
+  Component(adapter, "BlogToEventAdapter", "SiteScraperAdapter", "Iterates listing card elements")
+  Component(parser, "EventCardParser", "TypeScript parser", "Extracts typed fields and handles missing optional data")
+  Component(sanitizer, "TextSanitizer", "TypeScript helper", "Strips HTML tags and collapses whitespace")
+  Component(urlCanon, "UrlCanonicalizer", "TypeScript helper", "Resolves relative links, enforces HTTP(S), and strips tracking params")
+}
+
+Rel(adapter, parser, "Passes each DOM card element to")
+Rel(parser, sanitizer, "Cleans raw text fields using")
+Rel(parser, urlCanon, "Validates and canonicalizes event href using")
+@enduml

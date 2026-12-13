@@ -1,0 +1,12 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System Context — Structure and summarize events
+
+Person(user, "Chrome user", "Triggers AI structuring and views summaries")
+System(zonzo, "zonzo", "Chrome extension that structures and summarizes scraped events locally")
+System_Ext(chromeAi, "Chrome Built-in AI", "On-device Google Prompt API (LanguageModel) runtime")
+
+Rel(user, zonzo, "Starts or cancels AI structuring in")
+Rel(zonzo, chromeAi, "Runs schema-constrained prompts on", "LanguageModel API")
+@enduml

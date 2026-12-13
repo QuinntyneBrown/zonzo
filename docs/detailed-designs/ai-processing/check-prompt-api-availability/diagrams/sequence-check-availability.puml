@@ -1,0 +1,59 @@
+@startuml
+title UML sequence behaviour — Check Prompt API availability
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+actor "Chrome user" as user
+box "Frontend — Extension UI" #E0F2FE
+  participant "AiStatusBanner" as banner
+end box
+box "Extension — In-Browser AI Module" #ECFDF3
+  participant "PromptApiAvailabilityService" as svc
+  participant "ModelDownloadController" as dl
+end box
+box "Browser — Chrome Built-in AI" #FFF4E5
+  participant "LanguageModel API" as lm
+end box
+
+user -> banner : Open extension or start AI processing
+banner -> svc : checkAvailability()
+alt LanguageModel global undefined
+  svc --> banner : PromptApiCapability(unavailable, API_NOT_SUPPORTED) (L2-AI-001)
+  banner --> user : Show fallback notice; allow raw event browsing (L2-AI-002)
+else LanguageModel defined
+  svc -> lm : LanguageModel.availability() (L2-AI-001)
+  lm --> svc : "available" | "downloadable" | "downloading" | "unavailable"
+  alt status == "available"
+    svc --> banner : PromptApiCapability(available)
+    banner --> user : Enable AI processing actions
+  else status == "downloadable" or "downloading"
+    svc -> dl : startDownload(onProgress) (L2-AI-002)
+    dl -> lm : LanguageModel.create(signal, monitor: downloadprogress)
+    loop downloadprogress events
+      lm --> dl : loaded ratio (0..1)
+      dl --> banner : Progress update (0%..100%)
+      banner --> user : Update progress indicator
+    end
+    opt User clicks Cancel
+      user -> banner : Cancel download
+      banner -> dl : cancel() -> abortController.abort() (L2-AI-002)
+      dl --> banner : Idle state restored
+    end
+  else status == "unavailable"
+    svc --> banner : PromptApiCapability(unavailable)
+    banner --> user : Show fallback notice; keep raw events browsable (L2-AI-002)
+  end
+end
+@enduml

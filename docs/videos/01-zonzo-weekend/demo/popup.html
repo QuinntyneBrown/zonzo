@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Zonzo</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="brand/icon16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/icon32.png">
+  <link rel="stylesheet" href="brand/fonts.css">
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1><img src="brand/logo.svg" alt="Zonzo" width="163" height="32"></h1>
+    <button id="scan" disabled>Scan this page</button>
+  </header>
+  <p id="status" role="status">Scan a permitted public page to save events locally.</p>
+  <section>
+    <label for="wish">Your weekend</label>
+    <textarea id="wish" rows="2" maxlength="250">Two indoor stops on Saturday, under $20 per person in total.</textarea>
+    <div class="row">
+      <span id="model" aria-live="polite">Checking on-device AI…</span>
+      <button id="ai" disabled>Plan with AI</button>
+    </div>
+  </section>
+  <div class="row">
+    <h2 id="count">Saved events</h2>
+    <button id="clear" class="link" disabled>Clear all</button>
+  </div>
+  <main></main>
+  <template id="event">
+    <article>
+      <div class="row"><h3></h3><strong></strong></div>
+      <div class="details"></div>
+      <div class="description"></div>
+      <div class="actions">
+        <button class="select">Add to plan</button>
+        <a target="_blank" rel="noopener noreferrer">Source</a>
+        <button class="link delete">Delete</button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

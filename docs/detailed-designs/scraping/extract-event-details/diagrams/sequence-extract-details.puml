@@ -1,0 +1,45 @@
+@startuml
+title UML sequence behaviour — Extract event details
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam rectangle {
+  BorderColor #344054
+  FontColor #101828
+}
+skinparam package {
+  BorderColor #667085
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+
+box "Extension — Content Script" #ECFDF3
+  participant "BlogToEventAdapter" as adapter
+  participant "EventCardParser" as parser
+  participant "UrlCanonicalizer" as urlCanon
+  participant "TextSanitizer" as sanitizer
+end box
+box "Browser — Chrome Platform" #FFF4E5
+  participant "DOM Element" as dom
+end box
+
+adapter -> parser : parseCard(card, pageOrigin, siteId)
+parser -> dom : Read anchor href and field nodes
+dom --> parser : Raw attribute and text values
+parser -> urlCanon : canonicalize(href, pageOrigin) (L2-SCRAPE-004)
+alt Unsafe scheme (javascript:, data:) or invalid URL
+  urlCanon --> parser : null
+  parser --> adapter : ParseOutcome(record=null, skipReason=UNSAFE_URL_SCHEME)
+else Valid HTTP(S) URL with tracking params stripped
+  urlCanon --> parser : canonical sourceUrl
+  parser -> sanitizer : toPlainText(title, date, venue, neighborhood, price, description) (L2-SCRAPE-003)
+  sanitizer --> parser : Plain-text fields (missing optional fields as null)
+  alt Both title and sourceUrl missing
+    parser --> adapter : ParseOutcome(record=null, skipReason=MISSING_IDENTITY)
+  else Valid record constructed
+    parser --> adapter : ParseOutcome(record=RawEventRecord, skipReason=null)
+  end
+end
+@enduml

@@ -1,0 +1,56 @@
+{
+  "sections": [
+    "Introduction",
+    "Stop a scan in progress",
+    "One connection per scan",
+    "Disconnect and restore",
+    "Where the import stops",
+    "Scan controls restored"
+  ],
+  "paragraphs": [
+    {
+      "part": 0,
+      "text": "Started a scan on the wrong date? You can stop it before import.",
+      "source": "local-ce5fab6351fc5dac6f.wav",
+      "start": 1.6,
+      "end": 5.925
+    },
+    {
+      "part": 1,
+      "text": "In the Zonzo popup or side panel, Scan events changes to Cancel scan while the request is running. Select it while you can still see it. That window can be short on a small page.",
+      "source": "local-c06e2db86f6073dbbb.wav",
+      "start": 6.545,
+      "end": 18.745
+    },
+    {
+      "part": 2,
+      "text": "Every scan opens its own connection to Chrome’s extension service worker. The interface sends a request and waits for a batch of results. Individual cards don’t trickle into your library as the page is read.",
+      "source": "local-9975d73bd7a4c1a34a.wav",
+      "start": 19.365,
+      "end": 33.365
+    },
+    {
+      "part": 3,
+      "text": "Look at the cancellation handler. It disconnects that request, announces the cancellation and restores the controls. On the worker side, losing the connection triggers an abort signal for this particular scan.",
+      "source": "local-844d5ba189cd53610d.wav",
+      "start": 33.985,
+      "end": 47.585
+    },
+    {
+      "part": 4,
+      "text": "The parser can stop when it receives the signal. Even if it was already finishing, the closed connection can’t deliver the batch to the interface. No new cards reach storage or become candidates for AI summaries.",
+      "source": "local-35ede078922fb1d5b4.wav",
+      "start": 48.205,
+      "end": 61.68
+    },
+    {
+      "part": 5,
+      "text": "Check for Scan cancelled. The library you had before the scan is still there. If results had already arrived and import had started, use the card’s delete control for anything you want to remove.",
+      "source": "local-df7d0de92b56f98b9b.wav",
+      "start": 62.3,
+      "end": 74.875
+    }
+  ],
+  "duration": 75.215,
+  "hash": "3305b0a23924337ef8412b6b9f49b22902ff2934c0e71ce903d7de518156c0e3"
+}
