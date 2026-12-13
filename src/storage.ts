@@ -52,8 +52,10 @@ export class EventStorageRepository {
   saveProcessed(event: ProcessedEvent): Promise<void> {
     return edit(async () => {
       const current = (await this.storage.get<EventMap>(event.sourceUrl))[event.sourceUrl];
-      // AI runs outside the lock. Never resurrect a deletion or overwrite a later scrape.
-      if (current && current.scrapedAt === event.scrapedAt) await this.write([merge(event, current)]);
+      // AI runs outside the lock. Preserve deletions, newer scans and completed work in other views.
+      if (current?.scrapedAt === event.scrapedAt && current.processingStatus !== 'processed') {
+        await this.write([merge(event, current)]);
+      }
     });
   }
 

@@ -74,6 +74,17 @@ test('AI results preserve recent bookmarks and never restore deleted or stale it
   await assert.rejects(repo.toggleBookmark(event.sourceUrl), /no longer exists/);
 });
 
+test('a late failure from a second view cannot overwrite a completed summary', async () => {
+  const storage = new MemoryStorage();
+  const popup = new EventStorageRepository(storage);
+  const panel = new EventStorageRepository(storage);
+  const [event] = await popup.upsertBatch([example(1)]);
+  const processed = { ...event, processingStatus: 'processed', summary: 'Live show.' };
+  await popup.saveProcessed(processed);
+  await panel.saveProcessed({ ...event, processingStatus: 'ai_failed' });
+  assert.deepEqual(await panel.list(), [processed]);
+});
+
 test('clear unsaved keeps exactly three of ten and clear all leaves non-event data alone', async () => {
   const storage = new MemoryStorage();
   const repo = new EventStorageRepository(storage);
