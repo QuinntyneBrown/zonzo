@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test, { afterEach } from 'node:test';
-import { EventAiBatchProcessor, PromptApiAvailabilityService, PromptApiUnavailableError } from '../dist/ai.js';
-import { EventPromptBuilder, ProcessedEventValidator } from '../dist/ai-prompt.js';
-import { CATEGORIES, rawEvent } from '../dist/events.js';
+import { EventAiBatchProcessor, PromptApiAvailabilityService, PromptApiUnavailableError } from '../build/ai.js';
+import { EventPromptBuilder, ProcessedEventValidator } from '../build/ai-prompt.js';
+import { CATEGORIES, rawEvent } from '../build/events.js';
 
 function listing(index = 0) {
   return {

@@ -5,7 +5,7 @@ export type ExportFormat = 'json' | 'csv';
 const columns = [
   'sourceUrl', 'sourceSite', 'rawTitle', 'rawDateText', 'rawVenue', 'rawNeighborhood',
   'rawPriceText', 'rawDescription', 'scrapedAt', 'summary', 'startDateIso', 'category',
-  'isFree', 'tags', 'processingStatus', 'isSaved', 'savedAt',
+  'isFree', 'tags', 'processingStatus', 'listingIndex', 'isSaved', 'savedAt',
 ] as const satisfies readonly (keyof StoredEvent)[];
 
 export class EventExporter {

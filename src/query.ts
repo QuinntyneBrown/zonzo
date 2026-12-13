@@ -14,11 +14,12 @@ export const RESET_FILTERS: EventFilterState = Object.freeze({
   costFilter: 'All', savedOnly: false,
 });
 
-const calendar = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit',
-});
+let calendar: Intl.DateTimeFormat;
 
 export function torontoDay(now = new Date()): string {
+  calendar ??= new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit',
+  });
   return calendar.format(now);
 }
 
@@ -75,9 +76,9 @@ export function eventIsFree(event: ProcessedEvent): boolean | null {
 export class EventQueryEngine {
   filter(events: readonly StoredEvent[], state: EventFilterState, now = new Date()): StoredEvent[] {
     const query = state.searchQuery.trim().toLowerCase();
-    const today = torontoDay(now);
-    const sunday = shiftDay(today, (7 - new Date(today).getUTCDay()) % 7);
-    const saturday = shiftDay(sunday, -1);
+    const today = state.dateWindow === 'All dates' ? '' : torontoDay(now);
+    const sunday = today && shiftDay(today, (7 - new Date(today).getUTCDay()) % 7);
+    const saturday = today && shiftDay(sunday, -1);
 
     return events.filter(event => {
       if (state.savedOnly && !event.isSaved) return false;

@@ -6,7 +6,7 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["chrome"],
     "rootDir": "src",
-    "outDir": "dist",
+    "outDir": "build",
     "strict": true,
     "noEmitOnError": true,
     "noUnusedLocals": true,

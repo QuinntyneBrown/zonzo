@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { EventQueryEngine, RESET_FILTERS, eventDay, eventIsFree, torontoDay } from '../dist/query.js';
-import { rawEvent } from '../dist/events.js';
+import { EventQueryEngine, RESET_FILTERS, eventDay, eventIsFree, torontoDay } from '../build/query.js';
+import { rawEvent } from '../build/events.js';
 
 const base = {
   ...rawEvent({

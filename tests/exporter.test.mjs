@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { EventExporter } from '../dist/exporter.js';
+import { EventExporter } from '../build/exporter.js';
 
 const exporter = new EventExporter();
 const events = ['=1+2', '+3', '-1', '@SUM(B3)', 'Kafé, "Summer"\r\nShow'].map((rawTitle, index) => ({
@@ -8,7 +8,7 @@ const events = ['=1+2', '+3', '-1', '@SUM(B3)', 'Kafé, "Summer"\r\nShow'].map((
   sourceSite: 'blogto', rawTitle, rawDateText: null, rawVenue: ' \t@X', rawNeighborhood: null,
   rawPriceText: null, rawDescription: 'a",=still inside text', scrapedAt: '2027-01-02T04:00:00Z',
   summary: 'Friday', startDateIso: null, category: 'Music', isFree: false, tags: ['jazz', 'summer'],
-  processingStatus: 'processed', isSaved: true, savedAt: '2027-01-02T05:00:00Z',
+  processingStatus: 'processed', listingIndex: index, isSaved: true, savedAt: '2027-01-02T05:00:00Z',
 }));
 
 test('local JSON blob preserves all selected fields verbatim', async () => {

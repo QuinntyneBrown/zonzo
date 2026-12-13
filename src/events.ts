@@ -26,6 +26,7 @@ export interface ProcessedEvent extends RawEventRecord {
 }
 
 export interface StoredEvent extends ProcessedEvent {
+  listingIndex: number;
   isSaved: boolean;
   savedAt: string | null;
 }

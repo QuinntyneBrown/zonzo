@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { rawEvent } from '../dist/events.js';
-import { EventStorageRepository, StorageQuotaError } from '../dist/storage.js';
+import { rawEvent } from '../build/events.js';
+import { EventStorageRepository, StorageQuotaError } from '../build/storage.js';
 
 // Node 22 does not expose Web Locks. Later versions exercise the native API.
 if (!navigator.locks) {

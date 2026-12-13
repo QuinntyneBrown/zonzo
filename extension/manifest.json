@@ -4,6 +4,7 @@
   "description": "Discover Toronto events on blogTO. Browse, summarize and bookmark events on this device.",
   "version": "0.1.0",
   "minimum_chrome_version": "116",
+  "icons": { "16": "icon16.png", "32": "icon32.png", "48": "icon48.png", "128": "icon128.png" },
   "permissions": ["activeTab", "scripting", "storage", "sidePanel"],
   "action": { "default_title": "Zonzo", "default_popup": "index.html?popup" },
   "side_panel": { "default_path": "index.html?panel" },

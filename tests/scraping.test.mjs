@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AdapterRegistry, BlogToEventAdapter, ScrapeCoordinator } from '../dist/scraping.js';
+import { AdapterRegistry, BlogToEventAdapter, ScrapeCoordinator } from '../build/scraping.js';
 
 const listing = 'https://www.blogto.com/events/';
 const registry = new AdapterRegistry();

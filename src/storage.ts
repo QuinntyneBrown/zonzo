@@ -10,8 +10,8 @@ export class StorageQuotaError extends Error {
   }
 }
 
-function merge(event: ProcessedEvent, current?: StoredEvent): StoredEvent {
-  return { ...event, isSaved: current?.isSaved ?? false, savedAt: current?.savedAt ?? null };
+function merge(event: ProcessedEvent, current: StoredEvent | undefined, listingIndex: number): StoredEvent {
+  return { ...event, listingIndex, isSaved: current?.isSaved ?? false, savedAt: current?.savedAt ?? null };
 }
 
 // Coordinate read-modify-write operations across the popup, side panel and full tab.
@@ -42,7 +42,7 @@ export class EventStorageRepository {
   upsertBatch(events: readonly ProcessedEvent[]): Promise<StoredEvent[]> {
     return edit(async () => {
       const all = new Map((await this.list()).map(event => [event.sourceUrl, event]));
-      const updated = events.map(event => merge(event, all.get(event.sourceUrl)));
+      const updated = events.map((event, index) => merge(event, all.get(event.sourceUrl), index));
       await this.write(updated);
       for (const event of updated) all.set(event.sourceUrl, event);
       return [...all.values()];
@@ -54,7 +54,7 @@ export class EventStorageRepository {
       const current = (await this.storage.get<EventMap>(event.sourceUrl))[event.sourceUrl];
       // AI runs outside the lock. Preserve deletions, newer scans and completed work in other views.
       if (current?.scrapedAt === event.scrapedAt && current.processingStatus !== 'processed') {
-        await this.write([merge(event, current)]);
+        await this.write([merge(event, current, current.listingIndex)]);
       }
     });
   }

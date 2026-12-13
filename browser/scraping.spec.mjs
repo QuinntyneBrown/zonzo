@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { BlogToEventAdapter } from '../dist/scraping.js';
+import { BlogToEventAdapter } from '../build/scraping.js';
 
 const listing = 'https://www.blogto.com/events/';
 const fixture = name => readFileSync(new URL(`./fixtures/blogto-${name}.html`, import.meta.url), 'utf8');
