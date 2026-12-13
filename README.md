@@ -1,7 +1,7 @@
-<h1>
+<h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="extension/brand/logo-night.svg">
-    <img src="extension/brand/wordmark.svg" width="240" alt="Zonzo">
+    <img src="extension/brand/logo.svg" width="240" alt="Zonzo">
   </picture>
 </h1>
 
