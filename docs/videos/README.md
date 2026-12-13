@@ -1,5 +1,11 @@
 # Zonzo videos
 
+## [02 · Zonzo in Google Chrome](02-zonzo-live/README.md)
+
+[Watch the live recording](02-zonzo-live/Zonzo-live.mp4) · [Screen only](02-zonzo-live/Zonzo-screen-only.mp4) · [See the installed library](02-zonzo-live/installed.png)
+
+Follow a live blogTO scan through bookmarks, filtering, exports, cleanup and Chrome's on-device summaries. Both 1080p cuts have 14 chapters and no captions.
+
 ## Main extension · 24 journeys
 
 [Browse all films and scripts](journeys/README.md) · [Open the local player](journeys/index.html) · [Production and checks](journeys/BUILD.md)
